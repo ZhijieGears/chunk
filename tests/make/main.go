@@ -129,6 +129,19 @@ func textCases() []any {
 			note: "markdown deeper levels close at a higher heading", format: "markdown", maxSize: 20,
 			text: "# A\n\n## A1\n\ntext a1\n\n# B\n\ntext b\n",
 		},
+		{
+			// CommonMark 0.31.2 examples 71, 81, 216 and 565, a blank line apart: closing ATX sequences, a setext
+			// heading of two lines, definitions before a setext underline, a paragraph of definitions only.
+			note: "markdown spec examples: headings and link reference definitions", format: "markdown", maxSize: 16,
+			text: "## foo ##\n  ###   bar    ###\n\nFoo *bar\nbaz*\n====\n\n[foo]: /url\n===\n[foo]\n\n[foo][bar]\n\n[foo]: /url1\n[bar]: /url2\n",
+		},
+		{
+			// CommonMark 0.31.2 examples 150, 232, 278 and 304, a blank line apart: an HTML block to a blank line,
+			// a lazy continuation line, list items starting with a blank line, an ordered list that cannot
+			// interrupt a paragraph.
+			note: "markdown spec examples: HTML blocks, lazy lines, list items", format: "markdown", maxSize: 24,
+			text: " <div>\n  *hello*\n         <foo><a>\n\n> # Foo\n> bar\nbaz\n\n-\n  foo\n-\n  ```\n  bar\n  ```\n-\n      baz\n\nThe number of windows in my house is\n14.  The number of doors is 6.\n",
+		},
 		{note: "markdown empty", format: "markdown", maxSize: 20, text: ""},
 	} {
 		params := m{"format": c.format, "max_size": c.maxSize, "overlap": c.overlap}

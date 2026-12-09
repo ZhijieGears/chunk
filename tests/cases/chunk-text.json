@@ -2222,6 +2222,275 @@
    "text": "# A\n\n## A1\n\ntext a1\n\n# B\n\ntext b\n"
   },
   {
+   "chunks": [
+    {
+     "headings": [
+      "foo",
+      "bar"
+     ],
+     "overlap": 0,
+     "size": 16,
+     "spans": [
+      {
+       "end": 28,
+       "start": 12
+      }
+     ],
+     "text": "###   bar    ###"
+    },
+    {
+     "headings": [
+      "Foo *bar baz*"
+     ],
+     "overlap": 0,
+     "size": 13,
+     "spans": [
+      {
+       "end": 43,
+       "start": 30
+      }
+     ],
+     "text": "Foo *bar\nbaz*"
+    },
+    {
+     "headings": [
+      "Foo *bar baz*"
+     ],
+     "overlap": 0,
+     "size": 4,
+     "spans": [
+      {
+       "end": 48,
+       "start": 44
+      }
+     ],
+     "text": "===="
+    },
+    {
+     "headings": [
+      "Foo *bar baz*"
+     ],
+     "overlap": 0,
+     "size": 11,
+     "spans": [
+      {
+       "end": 61,
+       "start": 50
+      }
+     ],
+     "text": "[foo]: /url"
+    },
+    {
+     "headings": [
+      "Foo *bar baz*"
+     ],
+     "overlap": 0,
+     "size": 9,
+     "spans": [
+      {
+       "end": 71,
+       "start": 62
+      }
+     ],
+     "text": "===\n[foo]"
+    },
+    {
+     "headings": [
+      "Foo *bar baz*"
+     ],
+     "overlap": 0,
+     "size": 10,
+     "spans": [
+      {
+       "end": 83,
+       "start": 73
+      }
+     ],
+     "text": "[foo][bar]"
+    },
+    {
+     "headings": [
+      "Foo *bar baz*"
+     ],
+     "overlap": 0,
+     "size": 12,
+     "spans": [
+      {
+       "end": 97,
+       "start": 85
+      }
+     ],
+     "text": "[foo]: /url1"
+    },
+    {
+     "headings": [
+      "Foo *bar baz*"
+     ],
+     "overlap": 0,
+     "size": 12,
+     "spans": [
+      {
+       "end": 110,
+       "start": 98
+      }
+     ],
+     "text": "[bar]: /url2"
+    }
+   ],
+   "note": "markdown spec examples: headings and link reference definitions",
+   "params": {
+    "format": "markdown",
+    "max_size": 16,
+    "overlap": 0
+   },
+   "source": "reference",
+   "text": "## foo ##\n  ###   bar    ###\n\nFoo *bar\nbaz*\n====\n\n[foo]: /url\n===\n[foo]\n\n[foo][bar]\n\n[foo]: /url1\n[bar]: /url2\n"
+  },
+  {
+   "chunks": [
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 15,
+     "spans": [
+      {
+       "end": 16,
+       "start": 1
+      }
+     ],
+     "text": "<div>\n  *hello*"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 8,
+     "spans": [
+      {
+       "end": 34,
+       "start": 26
+      }
+     ],
+     "text": "<foo><a>"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 17,
+     "spans": [
+      {
+       "end": 53,
+       "start": 36
+      }
+     ],
+     "text": "> # Foo\n> bar\nbaz"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 7,
+     "spans": [
+      {
+       "end": 62,
+       "start": 55
+      }
+     ],
+     "text": "-\n  foo"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 19,
+     "spans": [
+      {
+       "end": 82,
+       "start": 63
+      }
+     ],
+     "text": "-\n  ```\n  bar\n  ```"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 11,
+     "spans": [
+      {
+       "end": 94,
+       "start": 83
+      }
+     ],
+     "text": "-\n      baz"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 24,
+     "spans": [
+      {
+       "end": 120,
+       "start": 96
+      }
+     ],
+     "text": "The number of windows in"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 11,
+     "spans": [
+      {
+       "end": 132,
+       "start": 121
+      }
+     ],
+     "text": "my house is"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 3,
+     "spans": [
+      {
+       "end": 136,
+       "start": 133
+      }
+     ],
+     "text": "14."
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 22,
+     "spans": [
+      {
+       "end": 160,
+       "start": 138
+      }
+     ],
+     "text": "The number of doors is"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 2,
+     "spans": [
+      {
+       "end": 163,
+       "start": 161
+      }
+     ],
+     "text": "6."
+    }
+   ],
+   "note": "markdown spec examples: HTML blocks, lazy lines, list items",
+   "params": {
+    "format": "markdown",
+    "max_size": 24,
+    "overlap": 0
+   },
+   "source": "reference",
+   "text": " <div>\n  *hello*\n         <foo><a>\n\n> # Foo\n> bar\nbaz\n\n-\n  foo\n-\n  ```\n  bar\n  ```\n-\n      baz\n\nThe number of windows in my house is\n14.  The number of doors is 6.\n"
+  },
+  {
    "chunks": [],
    "note": "markdown empty",
    "params": {

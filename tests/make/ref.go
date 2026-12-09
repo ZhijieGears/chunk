@@ -2,8 +2,8 @@ package main
 
 // The reference chunker: contract/openapi.yaml written out a second time, plainly, on code points (a []rune text and
 // code point positions everywhere), without the implementation's byte offsets, rune index or early exits. It
-// shares only the segmenters and the Markdown parser with the implementation: clipperhouse/uax29 v2.7.0 (Unicode
-// 17.0.0) and goldmark v1.8.7.
+// shares only the segmenters with the implementation, clipperhouse/uax29 v2.7.0 (Unicode 17.0.0); Markdown's block
+// structure comes from another parser, goldmark v1.8.7, where the implementation has its own.
 
 import (
 	"slices"
@@ -342,8 +342,9 @@ func mdBlocks(parent ast.Node, src []byte, a, b int, top bool) []*rnode {
 			var parts []string
 			for i := 0; i < h.Lines().Len(); i++ {
 				seg := h.Lines().At(i)
-				parts = append(parts, string(seg.Value(src)))
+				parts = append(parts, strings.TrimSpace(string(seg.Value(src))))
 			}
+			// The lines of a setext heading without the white space at their ends, joined by a space.
 			n.head = strings.TrimSpace(strings.Join(parts, " "))
 		}
 		if len(out) > 0 {

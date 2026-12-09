@@ -5,9 +5,6 @@ import (
 	"unicode/utf8"
 
 	"github.com/ZhijieGears/gearkit/go/docstruct"
-	"github.com/yuin/goldmark/ast"
-	"github.com/yuin/goldmark/parser"
-	"github.com/yuin/goldmark/text"
 )
 
 // Options are the sizes of contract/openapi.yaml: MaxSize and Overlap in code points.
@@ -57,80 +54,34 @@ func ChunkText(s string, markdown bool, o Options) ([]Chunk, string) {
 	return out, ""
 }
 
-// markdownTree parses s as CommonMark 0.31.2 (goldmark v1.8.7, block parsers only, no extensions) into sections of the document's
-// headings, top-level blocks and the blocks of block quotes and lists. Each node runs from where its block starts
-// to where the next one starts, so the children of a node cover it with nothing left over.
+// markdownTree parses s as CommonMark 0.31.2 (parseMarkdown) into sections of the document's headings, top-level
+// blocks and the blocks of block quotes and lists. Each node runs from where its block starts to where the next one
+// starts, so the children of a node cover it with nothing left over.
 func markdownTree(s string) *node {
-	src := []byte(s)
-	doc := blockParser().Parse(text.NewReader(src))
 	root := &node{start: 0, end: len(s), level: -1}
-	root.children = sections(blockNodes(doc, src, 0, len(s), true))
+	root.children = sections(blockNodes(parseMarkdown(s), 0, len(s), true))
 	return root
 }
 
-func blockStart(b ast.Node) int {
-	if p := b.Pos(); p >= 0 {
-		return p
-	}
-	if l := b.Lines(); l != nil && l.Len() > 0 {
-		return l.At(0).Start
-	}
-	if c := b.FirstChild(); c != nil {
-		return blockStart(c)
-	}
-	return -1
-}
-
-func blockNodes(parent ast.Node, src []byte, start, end int, top bool) []*node {
-	var out []*node
-	var containers []ast.Node
-	for c := parent.FirstChild(); c != nil; c = c.NextSibling() {
-		p := blockStart(c)
-		if p < 0 || p < start || p > end {
-			continue
+func blockNodes(parent *mdBlock, start, end int, top bool) []*node {
+	out := make([]*node, len(parent.children))
+	for i, c := range parent.children {
+		n := &node{start: c.start, end: end, level: -1}
+		if i == 0 {
+			n.start = start
 		}
-		if len(out) > 0 && p < out[len(out)-1].start {
-			continue
+		if i+1 < len(parent.children) {
+			n.end = parent.children[i+1].start
 		}
-		n := &node{start: p, level: -1}
-		if h, ok := c.(*ast.Heading); ok && top {
-			n.level = h.Level
-			n.heading = headingText(h, src)
+		if top && c.kind == mdHeading {
+			n.level, n.heading = c.level, c.heading
 		}
-		out = append(out, n)
-		n.end = end
-		if len(out) > 1 {
-			out[len(out)-2].end = p
+		if c.kind == mdList || c.kind == mdItem || c.kind == mdQuote {
+			n.children = blockNodes(c, n.start, n.end, false)
 		}
-		switch c.Kind() {
-		case ast.KindList, ast.KindListItem, ast.KindBlockquote:
-			containers = append(containers, c)
-		default:
-			containers = append(containers, nil)
-		}
-	}
-	if len(out) > 0 {
-		out[0].start = start
-	}
-	for i, c := range containers {
-		if c != nil {
-			out[i].children = blockNodes(c, src, out[i].start, out[i].end, false)
-		}
+		out[i] = n
 	}
 	return out
-}
-
-func headingText(h *ast.Heading, src []byte) string {
-	var b strings.Builder
-	lines := h.Lines()
-	for i := range lines.Len() {
-		if i > 0 {
-			b.WriteByte(' ')
-		}
-		seg := lines.At(i)
-		b.Write(seg.Value(src))
-	}
-	return strings.TrimSpace(b.String())
 }
 
 func sections(items []*node) []*node {
@@ -153,11 +104,4 @@ func sections(items []*node) []*node {
 		i = j
 	}
 	return out
-}
-
-// blockParser parses the block structure only (CommonMark 0.31.2 sections 4 and 5, with link reference definitions):
-// inline content does not change where blocks start, and goldmark v1.8.7's renderer is not linked.
-func blockParser() parser.Parser {
-	return parser.NewParser(parser.WithBlockParsers(parser.DefaultBlockParsers()...),
-		parser.WithParagraphTransformers(parser.DefaultParagraphTransformers()...))
 }
