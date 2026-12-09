@@ -5,60 +5,12 @@ package gen
 import (
 	"fmt"
 
+	"github.com/ZhijieGears/gearkit/go/docstruct"
 	"github.com/go-faster/errors"
 )
 
 func (s *ProblemStatusCode) Error() string {
 	return fmt.Sprintf("code %d: %+v", s.StatusCode, s.Response)
-}
-
-// The element's bounding box on its page, in the reader's units (PDF points, from the top left corner).
-// Ref: #/components/schemas/Box
-type Box struct {
-	X0 float64 `json:"x0"`
-	Y0 float64 `json:"y0"`
-	X1 float64 `json:"x1"`
-	Y1 float64 `json:"y1"`
-}
-
-// GetX0 returns the value of X0.
-func (s *Box) GetX0() float64 {
-	return s.X0
-}
-
-// GetY0 returns the value of Y0.
-func (s *Box) GetY0() float64 {
-	return s.Y0
-}
-
-// GetX1 returns the value of X1.
-func (s *Box) GetX1() float64 {
-	return s.X1
-}
-
-// GetY1 returns the value of Y1.
-func (s *Box) GetY1() float64 {
-	return s.Y1
-}
-
-// SetX0 sets the value of X0.
-func (s *Box) SetX0(val float64) {
-	s.X0 = val
-}
-
-// SetY0 sets the value of Y0.
-func (s *Box) SetY0(val float64) {
-	s.Y0 = val
-}
-
-// SetX1 sets the value of X1.
-func (s *Box) SetX1(val float64) {
-	s.X1 = val
-}
-
-// SetY1 sets the value of Y1.
-func (s *Box) SetY1(val float64) {
-	s.Y1 = val
 }
 
 // Ref: #/components/schemas/Chunk
@@ -192,8 +144,9 @@ func (s *ChunkDocumentRequest) SetSkip(val []string) {
 type ChunkResult struct {
 	Chunks []Chunk `json:"chunks"`
 	// Why the item was not chunked (no chunks then). The set may grow: clients treat a value they do not
-	// know as "not chunked". too_deep: elements nest more than 64 levels deep. overlap_too_large: overlap
-	// is not less than max_size.
+	// know as "not chunked". too_deep: elements nest more than 64 levels deep (docstruct's limit; a
+	// request over HTTP is rejected when it is decoded, so this comes only from in-process calls).
+	// overlap_too_large: overlap is not less than max_size.
 	Problem OptString `json:"problem"`
 }
 
@@ -320,160 +273,9 @@ func (s *ChunkTextRequestFormat) UnmarshalText(data []byte) error {
 	}
 }
 
-// Ref: #/components/schemas/Document
-type Document struct {
-	// The document's elements in reading order.
-	Elements []Element `json:"elements"`
-}
-
-// GetElements returns the value of Elements.
-func (s *Document) GetElements() []Element {
-	return s.Elements
-}
-
-// SetElements sets the value of Elements.
-func (s *Document) SetElements(val []Element) {
-	s.Elements = val
-}
-
-// Ref: #/components/schemas/Element
-type Element struct {
-	// Title, heading: start a section (title above every heading level). paragraph, list_item, code,
-	// formula, caption, footnote, page_header, page_footer: blocks of text. table, row, cell: a table's
-	// rows and their cells, as children. figure, group: other elements as children (a slide, a sheet, a
-	// text frame). The set may grow: a type this operation does not know is read as a block of text, or as
-	// a group when it has children.
-	Type string `json:"type"`
-	// Where the reader found the element in the source (for example body/12, slides/3/shapes/2), given
-	// back in spans.
-	ID OptString `json:"id"`
-	// The element's own text; an element with children has none (it is ignored).
-	Text OptString `json:"text"`
-	// The heading level, 1 the highest (heading only; a heading without one is level 1).
-	Level OptInt `json:"level"`
-	// The page, slide or sheet the element is on, from 1.
-	Page     OptInt    `json:"page"`
-	Box      OptBox    `json:"box"`
-	Children []Element `json:"children"`
-}
-
-// GetType returns the value of Type.
-func (s *Element) GetType() string {
-	return s.Type
-}
-
-// GetID returns the value of ID.
-func (s *Element) GetID() OptString {
-	return s.ID
-}
-
-// GetText returns the value of Text.
-func (s *Element) GetText() OptString {
-	return s.Text
-}
-
-// GetLevel returns the value of Level.
-func (s *Element) GetLevel() OptInt {
-	return s.Level
-}
-
-// GetPage returns the value of Page.
-func (s *Element) GetPage() OptInt {
-	return s.Page
-}
-
-// GetBox returns the value of Box.
-func (s *Element) GetBox() OptBox {
-	return s.Box
-}
-
-// GetChildren returns the value of Children.
-func (s *Element) GetChildren() []Element {
-	return s.Children
-}
-
-// SetType sets the value of Type.
-func (s *Element) SetType(val string) {
-	s.Type = val
-}
-
-// SetID sets the value of ID.
-func (s *Element) SetID(val OptString) {
-	s.ID = val
-}
-
-// SetText sets the value of Text.
-func (s *Element) SetText(val OptString) {
-	s.Text = val
-}
-
-// SetLevel sets the value of Level.
-func (s *Element) SetLevel(val OptInt) {
-	s.Level = val
-}
-
-// SetPage sets the value of Page.
-func (s *Element) SetPage(val OptInt) {
-	s.Page = val
-}
-
-// SetBox sets the value of Box.
-func (s *Element) SetBox(val OptBox) {
-	s.Box = val
-}
-
-// SetChildren sets the value of Children.
-func (s *Element) SetChildren(val []Element) {
-	s.Children = val
-}
+type Document docstruct.Document
 
 type MaxSize int
-
-// NewOptBox returns new OptBox with value set to v.
-func NewOptBox(v Box) OptBox {
-	return OptBox{
-		Value: v,
-		Set:   true,
-	}
-}
-
-// OptBox is optional Box.
-type OptBox struct {
-	Value Box
-	Set   bool
-}
-
-// IsSet returns true if OptBox was set.
-func (o OptBox) IsSet() bool { return o.Set }
-
-// Reset unsets value.
-func (o *OptBox) Reset() {
-	var v Box
-	o.Value = v
-	o.Set = false
-}
-
-// SetTo sets value to v.
-func (o *OptBox) SetTo(v Box) {
-	o.Set = true
-	o.Value = v
-}
-
-// Get returns value and boolean that denotes whether value was set.
-func (o OptBox) Get() (v Box, ok bool) {
-	if !o.Set {
-		return v, false
-	}
-	return o.Value, true
-}
-
-// Or returns value if set, or given parameter if does not.
-func (o OptBox) Or(d Box) Box {
-	if v, ok := o.Get(); ok {
-		return v
-	}
-	return d
-}
 
 // NewOptChunkTextRequestFormat returns new OptChunkTextRequestFormat with value set to v.
 func NewOptChunkTextRequestFormat(v ChunkTextRequestFormat) OptChunkTextRequestFormat {
@@ -515,52 +317,6 @@ func (o OptChunkTextRequestFormat) Get() (v ChunkTextRequestFormat, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o OptChunkTextRequestFormat) Or(d ChunkTextRequestFormat) ChunkTextRequestFormat {
-	if v, ok := o.Get(); ok {
-		return v
-	}
-	return d
-}
-
-// NewOptInt returns new OptInt with value set to v.
-func NewOptInt(v int) OptInt {
-	return OptInt{
-		Value: v,
-		Set:   true,
-	}
-}
-
-// OptInt is optional int.
-type OptInt struct {
-	Value int
-	Set   bool
-}
-
-// IsSet returns true if OptInt was set.
-func (o OptInt) IsSet() bool { return o.Set }
-
-// Reset unsets value.
-func (o *OptInt) Reset() {
-	var v int
-	o.Value = v
-	o.Set = false
-}
-
-// SetTo sets value to v.
-func (o *OptInt) SetTo(v int) {
-	o.Set = true
-	o.Value = v
-}
-
-// Get returns value and boolean that denotes whether value was set.
-func (o OptInt) Get() (v int, ok bool) {
-	if !o.Set {
-		return v, false
-	}
-	return o.Value, true
-}
-
-// Or returns value if set, or given parameter if does not.
-func (o OptInt) Or(d int) int {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -748,64 +504,4 @@ func (s *ProblemStatusCode) SetResponse(val Problem) {
 	s.Response = val
 }
 
-// Ref: #/components/schemas/Span
-type Span struct {
-	// (documents) The element's id.
-	Element OptString `json:"element"`
-	// Code point offset of the first code point.
-	Start int `json:"start"`
-	// Code point offset after the last code point.
-	End  int    `json:"end"`
-	Page OptInt `json:"page"`
-	Box  OptBox `json:"box"`
-}
-
-// GetElement returns the value of Element.
-func (s *Span) GetElement() OptString {
-	return s.Element
-}
-
-// GetStart returns the value of Start.
-func (s *Span) GetStart() int {
-	return s.Start
-}
-
-// GetEnd returns the value of End.
-func (s *Span) GetEnd() int {
-	return s.End
-}
-
-// GetPage returns the value of Page.
-func (s *Span) GetPage() OptInt {
-	return s.Page
-}
-
-// GetBox returns the value of Box.
-func (s *Span) GetBox() OptBox {
-	return s.Box
-}
-
-// SetElement sets the value of Element.
-func (s *Span) SetElement(val OptString) {
-	s.Element = val
-}
-
-// SetStart sets the value of Start.
-func (s *Span) SetStart(val int) {
-	s.Start = val
-}
-
-// SetEnd sets the value of End.
-func (s *Span) SetEnd(val int) {
-	s.End = val
-}
-
-// SetPage sets the value of Page.
-func (s *Span) SetPage(val OptInt) {
-	s.Page = val
-}
-
-// SetBox sets the value of Box.
-func (s *Span) SetBox(val OptBox) {
-	s.Box = val
-}
+type Span docstruct.Span

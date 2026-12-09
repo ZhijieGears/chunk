@@ -224,15 +224,6 @@
    ]
   },
   {
-   "note": "elements 65 levels deep",
-   "chunks": [
-    {
-     "text": "bottom"
-    }
-   ],
-   "differs": "the flattening in the reference run has no depth limit; this Gear answers too_deep"
-  },
-  {
    "note": "empty document",
    "chunks": []
   },

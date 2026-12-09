@@ -6,8 +6,8 @@ replace github.com/ZhijieGears/chunk => ../
 
 require (
 	github.com/ZhijieGears/chunk v0.0.0
-	github.com/ZhijieGears/devkit/go v0.16.1
-	github.com/ZhijieGears/gearkit/go v0.5.1
+	github.com/ZhijieGears/devkit/go v0.16.2
+	github.com/ZhijieGears/gearkit/go v0.6.0
 )
 
 require (

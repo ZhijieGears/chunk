@@ -4,6 +4,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
+	"github.com/ZhijieGears/gearkit/go/docstruct"
 	"github.com/yuin/goldmark/ast"
 	"github.com/yuin/goldmark/parser"
 	"github.com/yuin/goldmark/text"
@@ -14,24 +15,12 @@ type Options struct {
 	MaxSize, Overlap int
 }
 
-type Box struct {
-	X0, Y0, X1, Y1 float64
-}
-
-type Span struct {
-	Element string
-	Start   int
-	End     int
-	Page    int
-	Box     *Box
-}
-
 type Chunk struct {
 	Text     string
 	Size     int
 	Overlap  int
 	Headings []string
-	Spans    []Span
+	Spans    []docstruct.Span
 }
 
 // Problems of contract/openapi.yaml ChunkResult.problem.
@@ -62,7 +51,7 @@ func ChunkText(s string, markdown bool, o Options) ([]Chunk, string) {
 			Size:     end - start,
 			Overlap:  e.runes.at(r.core) - start,
 			Headings: r.headings,
-			Spans:    []Span{{Start: start, End: end}},
+			Spans:    []docstruct.Span{{Start: start, End: end}},
 		}
 	}
 	return out, ""

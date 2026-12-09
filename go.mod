@@ -5,7 +5,7 @@ go 1.27.4
 tool github.com/ogen-go/ogen/cmd/ogen
 
 require (
-	github.com/ZhijieGears/gearkit/go v0.5.1
+	github.com/ZhijieGears/gearkit/go v0.6.0
 	github.com/clipperhouse/uax29/v2 v2.7.0
 	github.com/go-faster/errors v0.8.0
 	github.com/go-faster/jx v1.2.0

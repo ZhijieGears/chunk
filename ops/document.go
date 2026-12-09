@@ -6,29 +6,15 @@ import (
 	"strconv"
 	"strings"
 	"unicode/utf8"
+
+	"github.com/ZhijieGears/gearkit/go/docstruct"
 )
-
-// Element is an element of a structured document (contract/openapi.yaml Element). Level, Page and Box are zero or
-// nil when not given.
-type Element struct {
-	Type     string
-	ID       string
-	Text     string
-	Level    int
-	HasLevel bool
-	Page     int
-	Box      *Box
-	Children []Element
-}
-
-// maxDepth is the deepest nesting of elements chunked (contract/openapi.yaml ChunkResult.problem too_deep).
-const maxDepth = 64
 
 type leaf struct {
 	start, end int
 	element    string
 	page       int
-	box        *Box
+	box        *docstruct.Box
 }
 
 type docBuilder struct {
@@ -50,8 +36,8 @@ func separator(parent string) string {
 	return "\n\n"
 }
 
-func (d *docBuilder) list(elems []Element, parent, pointer string, page int, box *Box, depth int) ([]*node, bool) {
-	if depth > maxDepth {
+func (d *docBuilder) list(elems []docstruct.Element, parent, pointer string, page int, box *docstruct.Box, depth int) ([]*node, bool) {
+	if depth > docstruct.MaxDepth {
 		return nil, false
 	}
 	var out []*node
@@ -92,7 +78,7 @@ func (d *docBuilder) truncate(n int) {
 	d.b.WriteString(s)
 }
 
-func (d *docBuilder) element(el Element, pointer string, page int, box *Box, depth int) (*node, bool) {
+func (d *docBuilder) element(el docstruct.Element, pointer string, page int, box *docstruct.Box, depth int) (*node, bool) {
 	if el.Page > 0 {
 		page = el.Page
 	}
@@ -125,10 +111,7 @@ func (d *docBuilder) element(el Element, pointer string, page int, box *Box, dep
 			n.level = 0
 			n.heading = strings.TrimSpace(text)
 		case "heading":
-			n.level = 1
-			if el.HasLevel {
-				n.level = el.Level
-			}
+			n.level = max(el.Level, 1)
 			n.heading = strings.TrimSpace(text)
 		}
 	}
@@ -137,7 +120,7 @@ func (d *docBuilder) element(el Element, pointer string, page int, box *Box, dep
 }
 
 // ChunkDocument chunks a structured document, leaving out the elements whose type is in skip. (contract/openapi.yaml)
-func ChunkDocument(elems []Element, skip []string, o Options) ([]Chunk, string) {
+func ChunkDocument(elems []docstruct.Element, skip []string, o Options) ([]Chunk, string) {
 	if o.Overlap >= o.MaxSize {
 		return nil, ProblemOverlapTooLarge
 	}
@@ -164,8 +147,8 @@ func ChunkDocument(elems []Element, skip []string, o Options) ([]Chunk, string) 
 	return out, ""
 }
 
-func (d *docBuilder) spans(x runeIndex, a, b int) []Span {
-	out := []Span{}
+func (d *docBuilder) spans(x runeIndex, a, b int) []docstruct.Span {
+	out := []docstruct.Span{}
 	i := sort.Search(len(d.leaves), func(i int) bool { return d.leaves[i].end > a })
 	for ; i < len(d.leaves) && d.leaves[i].start < b; i++ {
 		l := d.leaves[i]
@@ -174,7 +157,7 @@ func (d *docBuilder) spans(x runeIndex, a, b int) []Span {
 			continue
 		}
 		base := x.at(l.start)
-		out = append(out, Span{Element: l.element, Start: x.at(s) - base, End: x.at(e) - base, Page: l.page, Box: l.box})
+		out = append(out, docstruct.Span{Element: l.element, Start: x.at(s) - base, End: x.at(e) - base, Page: l.page, Box: l.box})
 	}
 	return out
 }

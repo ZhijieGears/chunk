@@ -63,7 +63,7 @@ functions:
       status: 进行中
       note: >-
         chunkDocument：输入是按阅读顺序的元素（title、heading、paragraph、list_item、table/row/cell、figure、group……，带 id、page、box），即提议的 gearkit 共用文档结构；同一列元素里的 title 与 heading 分节，有子元素的按子元素切，没有的同纯文本；块的文本用空行连接块、换行连接表格的行、" | " 连接单元格，每段来自一个元素的文字是一个 span（元素的 id 或它在请求里的 JSON Pointer、元素文字里的码位偏移、页与框，沿用最近的上级）；默认不要页眉页脚。
-        用例 14 个，期望值由 tests/make 的参照写法算出；unstructured 0.27.39 的 chunk_by_title 在同一批输入上的输出存在 tests/sources/unstructured-chunk-document.json，与用例比块的文本，差的每个写明原因（它把表格单独成块、每级标题都断开、不给偏移）
+        用例 13 个，期望值由 tests/make 的参照写法算出；unstructured 0.27.39 的 chunk_by_title 在同一批输入上的输出存在 tests/sources/unstructured-chunk-document.json，与用例比块的文本，差的每个写明原因（它把表格单独成块、每级标题都断开、不给偏移）
       refs:
         - {title: unstructured chunk_by_title（差分参照）, url: https://docs.unstructured.io/open-source/core-functionality/chunking}
         - {title: docling-core HybridChunker, url: https://github.com/docling-project/docling-core}
@@ -76,7 +76,7 @@ functions:
         new: [docling-core, kreuzberg]
         sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, GitHub, kb知识库]
       candidates:
-        - {own: true, lang: go, uses: [github.com/clipperhouse/uax29/v2 v2.7.0], cases: 14/14}
-        - {name: unstructured, project: https://github.com/Unstructured-IO/unstructured, version: 0.27.39, lang: python, license: Apache-2.0, roles: [reference], fit: {extras: 按页分块（chunk_by_page）、跨块重叠（overlap_all）、元素的原文坐标, released: "2026-12-02", commits: 305, license_use: project, deploy: Python 包，依赖多（numpy、nltk、spacy 等 71 个包），要单独的服务, vulns: none}, cases: 4/14, why: "当差分参照（tests/sources/unstructured-chunk-document.json）：表格单独成块，每级标题都断开，放不下的标题单独成块，超长元素按字数硬切，不给元素里的偏移；要单独起 Python 服务"}
+        - {own: true, lang: go, uses: [github.com/clipperhouse/uax29/v2 v2.7.0], cases: 13/13}
+        - {name: unstructured, project: https://github.com/Unstructured-IO/unstructured, version: 0.27.39, lang: python, license: Apache-2.0, roles: [reference], fit: {extras: 按页分块（chunk_by_page）、跨块重叠（overlap_all）、元素的原文坐标, released: "2026-12-02", commits: 305, license_use: project, deploy: Python 包，依赖多（numpy、nltk、spacy 等 71 个包），要单独的服务, vulns: none}, cases: 4/13, why: "当差分参照（tests/sources/unstructured-chunk-document.json）：表格单独成块，每级标题都断开，放不下的标题单独成块，超长元素按字数硬切，不给元素里的偏移；要单独起 Python 服务"}
         - {name: docling-core, project: https://github.com/docling-project/docling-core, version: 2.110.0, lang: python, license: MIT, fit: {extras: 按 token 计数（Hugging Face 或 tiktoken 分词器）、表格按三元组序列化、合并同标题的小块, released: "2026-12-07", commits: 372, license_use: project, deploy: Python 包，HybridChunker 要 transformers 或 tiktoken；要单独的服务, vulns: none}, why: 只吃 DoclingDocument（要先把元素转成它的模型），HybridChunker 只按 token 计数、要装分词器；给标题路径与元素引用但不给元素里的偏移；要单独起 Python 服务}
         - {name: kreuzberg, project: https://github.com/kreuzberg-dev/kreuzberg, version: 4.10.4, lang: rust, license: MIT, fit: {extras: 解析几十种格式、OCR, released: "2026-09-21", commits: 13920, license_use: project, deploy: Rust 核心带 Python、Node 等绑定，是一整套文档抽取，分块用 text-splitter, vulns: none}, why: 分块部分就是 text-splitter（已当参照），只对它自己抽出的文本切，不收外来的文档结构}

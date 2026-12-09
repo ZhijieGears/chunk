@@ -70,9 +70,10 @@ paths:
       operationId: chunkDocument
       summary: Chunks of structured documents (pages, paragraphs, tables, reading order, coordinates), each citing its elements
       description: |
-        A document is its elements in reading order, as a reader of the source format gives them. Sections are made
-        of the title and heading elements of the same list of elements: a heading starts a section that runs to the
-        next heading of the same or a higher level (title is level 0, above every heading). An element with children
+        A document is the shared document structure of docstruct.yaml (gearkit's contract fragment): its elements in
+        reading order, as a reader of the source format gives them. Sections are made of the title and heading
+        elements of the same list of elements: a heading starts a section that runs to the next heading of the same
+        or a higher level, and a title one that runs to the next title (a title is above every heading level). An element with children
         (table, row, cell, figure, group, or any element given children) is cut at its children when it does not
         fit; an element without children is cut like a plain text.
 
@@ -156,7 +157,7 @@ components:
           type: array
           minItems: 1
           maxItems: 100
-          items: {$ref: '#/components/schemas/Document'}
+          items: {$ref: 'docstruct.yaml#/components/schemas/Document'}
         max_size: {$ref: '#/components/schemas/MaxSize'}
         overlap: {$ref: '#/components/schemas/Overlap'}
         skip:
@@ -165,58 +166,6 @@ components:
           default: [page_header, page_footer]
           description: Element types left out with their children
           items: {type: string}
-    Document:
-      type: object
-      required: [elements]
-      properties:
-        elements:
-          type: array
-          maxItems: 1000000
-          description: The document's elements in reading order
-          items: {$ref: '#/components/schemas/Element'}
-    Element:
-      type: object
-      required: [type]
-      properties:
-        type:
-          type: string
-          description: |
-            title, heading: start a section (title above every heading level). paragraph, list_item, code, formula,
-            caption, footnote, page_header, page_footer: blocks of text. table, row, cell: a table's rows and their
-            cells, as children. figure, group: other elements as children (a slide, a sheet, a text frame). The set may
-            grow: a type this operation does not know is read as a block of text, or as a group when it has children.
-          x-extensible-enum: [title, heading, paragraph, list_item, code, formula, caption, footnote, page_header, page_footer, table, row, cell, figure, group]
-        id:
-          type: string
-          maxLength: 1000
-          description: Where the reader found the element in the source (for example body/12, slides/3/shapes/2), given back in spans
-        text:
-          type: string
-          maxLength: 4000000
-          description: The element's own text; an element with children has none (it is ignored)
-        level:
-          type: integer
-          minimum: 0
-          maximum: 9
-          description: The heading level, 1 the highest (heading only; a heading without one is level 1)
-        page:
-          type: integer
-          minimum: 1
-          description: The page, slide or sheet the element is on, from 1
-        box: {$ref: '#/components/schemas/Box'}
-        children:
-          type: array
-          maxItems: 1000000
-          items: {$ref: '#/components/schemas/Element'}
-    Box:
-      type: object
-      required: [x0, y0, x1, y1]
-      description: The element's bounding box on its page, in the reader's units (PDF points, from the top left corner)
-      properties:
-        x0: {type: number}
-        y0: {type: number}
-        x1: {type: number}
-        y1: {type: number}
     ChunkResult:
       type: object
       required: [chunks]
@@ -228,8 +177,9 @@ components:
           type: string
           description: |
             Why the item was not chunked (no chunks then). The set may grow: clients treat a value they do not know as
-            "not chunked". too_deep: elements nest more than 64 levels deep. overlap_too_large: overlap is not less
-            than max_size.
+            "not chunked". too_deep: elements nest more than 64 levels deep (docstruct's limit; a request over HTTP is
+            rejected when it is decoded, so this comes only from in-process calls). overlap_too_large: overlap is not
+            less than max_size.
           x-extensible-enum: [too_deep, overlap_too_large]
     Chunk:
       type: object
@@ -247,13 +197,4 @@ components:
           description: |
             Where text comes from, in order. Texts: one span, the offsets of text in the source text. Documents: one
             span per stretch of one element's text.
-          items: {$ref: '#/components/schemas/Span'}
-    Span:
-      type: object
-      required: [start, end]
-      properties:
-        element: {type: string, description: (documents) The element's id, or its JSON Pointer in the request}
-        start: {type: integer, description: Code point offset of the first code point}
-        end: {type: integer, description: Code point offset after the last code point}
-        page: {type: integer}
-        box: {$ref: '#/components/schemas/Box'}
+          items: {$ref: 'docstruct.yaml#/components/schemas/Span'}

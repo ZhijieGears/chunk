@@ -29,11 +29,13 @@ func trimTrailingSlashes(u *url.URL) {
 type Invoker interface {
 	// ChunkDocument invokes chunkDocument operation.
 	//
-	// A document is its elements in reading order, as a reader of the source format gives them. Sections
-	// are made of the title and heading elements of the same list of elements: a heading starts a section
-	// that runs to the next heading of the same or a higher level (title is level 0, above every heading).
-	// An element with children (table, row, cell, figure, group, or any element given children) is cut at
-	// its children when it does not fit; an element without children is cut like a plain text.
+	// A document is the shared document structure of docstruct.yaml (gearkit's contract fragment): its
+	// elements in reading order, as a reader of the source format gives them. Sections are made of the
+	// title and heading elements of the same list of elements: a heading starts a section that runs to the
+	// next heading of the same or a higher level, and a title one that runs to the next title (a title is
+	// above every heading level). An element with children (table, row, cell, figure, group, or any
+	// element given children) is cut at its children when it does not fit; an element without children is
+	// cut like a plain text.
 	//
 	// A chunk's text joins its elements' text: blocks by a blank line ("\n\n"), a table's rows by "\n", a
 	// row's cells by " | ", the blocks inside a cell by "\n". These separators are counted in the size but
@@ -102,11 +104,13 @@ func (c *Client) requestURL(ctx context.Context) *url.URL {
 
 // ChunkDocument invokes chunkDocument operation.
 //
-// A document is its elements in reading order, as a reader of the source format gives them. Sections
-// are made of the title and heading elements of the same list of elements: a heading starts a section
-// that runs to the next heading of the same or a higher level (title is level 0, above every heading).
-// An element with children (table, row, cell, figure, group, or any element given children) is cut at
-// its children when it does not fit; an element without children is cut like a plain text.
+// A document is the shared document structure of docstruct.yaml (gearkit's contract fragment): its
+// elements in reading order, as a reader of the source format gives them. Sections are made of the
+// title and heading elements of the same list of elements: a heading starts a section that runs to the
+// next heading of the same or a higher level, and a title one that runs to the next title (a title is
+// above every heading level). An element with children (table, row, cell, figure, group, or any
+// element given children) is cut at its children when it does not fit; an element without children is
+// cut like a plain text.
 //
 // A chunk's text joins its elements' text: blocks by a blank line ("\n\n"), a table's rows by "\n", a
 // row's cells by " | ", the blocks inside a cell by "\n". These separators are counted in the size but

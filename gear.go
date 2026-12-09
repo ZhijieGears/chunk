@@ -78,23 +78,9 @@ func (g *Gear) ChunkDocument(_ context.Context, req *gen.ChunkDocumentRequest) (
 	}
 	out := &gen.ChunkDocumentOK{Results: make([]gen.ChunkResult, len(req.Documents))}
 	for i, d := range req.Documents {
-		out.Results[i] = result(ops.ChunkDocument(elements(d.Elements), skip, o))
+		out.Results[i] = result(ops.ChunkDocument(d.Elements, skip, o))
 	}
 	return out, nil
-}
-
-func elements(in []gen.Element) []ops.Element {
-	out := make([]ops.Element, len(in))
-	for i, e := range in {
-		out[i] = ops.Element{
-			Type: e.Type, ID: e.ID.Value, Text: e.Text.Value, Level: e.Level.Value, HasLevel: e.Level.Set,
-			Page: e.Page.Value, Children: elements(e.Children),
-		}
-		if e.Box.Set {
-			out[i].Box = &ops.Box{X0: e.Box.Value.X0, Y0: e.Box.Value.Y0, X1: e.Box.Value.X1, Y1: e.Box.Value.Y1}
-		}
-	}
-	return out
 }
 
 func result(chunks []ops.Chunk, problem string) gen.ChunkResult {
@@ -105,16 +91,7 @@ func result(chunks []ops.Chunk, problem string) gen.ChunkResult {
 	for i, c := range chunks {
 		spans := make([]gen.Span, len(c.Spans))
 		for j, s := range c.Spans {
-			spans[j] = gen.Span{Start: s.Start, End: s.End}
-			if s.Element != "" {
-				spans[j].Element = gen.NewOptString(s.Element)
-			}
-			if s.Page > 0 {
-				spans[j].Page = gen.NewOptInt(s.Page)
-			}
-			if s.Box != nil {
-				spans[j].Box = gen.NewOptBox(gen.Box{X0: s.Box.X0, Y0: s.Box.Y0, X1: s.Box.X1, Y1: s.Box.Y1})
-			}
+			spans[j] = gen.Span(s)
 		}
 		r.Chunks[i] = gen.Chunk{Text: c.Text, Size: c.Size, Overlap: c.Overlap, Headings: c.Headings, Spans: spans}
 	}

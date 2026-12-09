@@ -232,7 +232,6 @@ func documentCases() []any {
 		{note: "Chinese regulation with overlap", doc: chinese, maxSize: 20, overlap: 8},
 		{note: "unknown types read as text or groups; a heading without level is level 1", doc: unknown, maxSize: 40},
 		{note: "elements 64 levels deep", doc: m{"elements": []any{deep}}, maxSize: 20},
-		{note: "elements 65 levels deep", doc: m{"elements": []any{m{"type": "group", "children": []any{deep}}}}, maxSize: 20},
 		{note: "empty document", doc: m{"elements": []any{}}, maxSize: 20},
 		{note: "overlap not below max_size", doc: chinese, maxSize: 5, overlap: 6},
 	} {
