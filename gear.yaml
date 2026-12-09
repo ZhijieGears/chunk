@@ -3,7 +3,9 @@ category: B5
 language: go
 license: Apache-2.0
 contract: contract/openapi.yaml
-operations: {}
+operations:
+  chunkText: {call: request}
+  chunkDocument: {call: request}
 config:
   type: object
   additionalProperties: false

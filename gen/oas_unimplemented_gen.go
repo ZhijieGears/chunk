@@ -2,5 +2,59 @@
 
 package gen
 
+import (
+	"context"
+
+	ht "github.com/ogen-go/ogen/http"
+)
+
 // UnimplementedHandler is no-op Handler which returns http.ErrNotImplemented.
 type UnimplementedHandler struct{}
+
+var _ Handler = UnimplementedHandler{}
+
+// ChunkDocument implements chunkDocument operation.
+//
+// A document is its elements in reading order, as a reader of the source format gives them. Sections
+// are made of the title and heading elements of the same list of elements: a heading starts a section
+// that runs to the next heading of the same or a higher level (title is level 0, above every heading).
+// An element with children (table, row, cell, figure, group, or any element given children) is cut at
+// its children when it does not fit; an element without children is cut like a plain text.
+//
+// A chunk's text joins its elements' text: blocks by a blank line ("\n\n"), a table's rows by "\n", a
+// row's cells by " | ", the blocks inside a cell by "\n". These separators are counted in the size but
+// belong to no element. Each part of the chunk's text that comes from an element is a span: the
+// element (its id, or the JSON Pointer of the element in the request when it has none), the code point
+// offsets in the element's text, and the page and box of the element or, when it has none, of the
+// nearest element containing it.
+//
+// Elements whose type is in skip (by default the page headers and footers) are left out with their
+// children.
+//
+// POST /document/chunk
+func (UnimplementedHandler) ChunkDocument(ctx context.Context, req *ChunkDocumentRequest) (r *ChunkDocumentOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// ChunkText implements chunkText operation.
+//
+// Text: plain text, cut at paragraphs, lines, sentences, words and grapheme clusters. markdown: a
+// CommonMark 0.31.2 document (no extensions, so a GFM table is a paragraph whose lines are its rows),
+// first cut at its sections (ATX and setext headings of the document, not those inside block quotes or
+// list items) and at its top-level blocks, list items and the blocks inside block quotes and list
+// items, then like text. A Markdown chunk's text is the stretch of the source it covers, markup
+// included, and its headings are the text of the headings of the sections that contain it, as written
+// in the source without the heading markers.
+//
+// POST /text/chunk
+func (UnimplementedHandler) ChunkText(ctx context.Context, req *ChunkTextRequest) (r *ChunkTextOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// NewError creates *ProblemStatusCode from error returned by handler.
+//
+// Used for common default response.
+func (UnimplementedHandler) NewError(ctx context.Context, err error) (r *ProblemStatusCode) {
+	r = new(ProblemStatusCode)
+	return r
+}

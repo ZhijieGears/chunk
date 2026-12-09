@@ -14,7 +14,22 @@ type Source struct {
 	Generate func() []map[string]any
 }
 
-var Sources = map[string]Source{}
+var Sources = map[string]Source{
+	"纯文本分块":       {File: "chunk-text.json", Select: format("text")},
+	"Markdown 分块": {File: "chunk-text.json", Select: format("markdown")},
+	"文档结构分块":      {File: "chunk-document.json"},
+}
+
+func format(f string) func(c map[string]any) bool {
+	return func(c map[string]any) bool {
+		p, _ := c["params"].(map[string]any)
+		got, _ := p["format"].(string)
+		if got == "" {
+			got = "text"
+		}
+		return got == f
+	}
+}
 
 func Of(part string) (Source, error) {
 	s, ok := Sources[part]

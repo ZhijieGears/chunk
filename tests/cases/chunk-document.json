@@ -1,0 +1,3090 @@
+{
+ "cases": [
+  {
+   "chunks": [
+    {
+     "headings": [
+      "Annual report"
+     ],
+     "overlap": 0,
+     "size": 236,
+     "spans": [
+      {
+       "box": {
+        "x0": 72,
+        "x1": 540,
+        "y0": 60,
+        "y1": 90
+       },
+       "element": "body/0",
+       "end": 13,
+       "page": 1,
+       "start": 0
+      },
+      {
+       "element": "body/1",
+       "end": 28,
+       "page": 1,
+       "start": 0
+      },
+      {
+       "element": "body/2",
+       "end": 5,
+       "page": 1,
+       "start": 0
+      },
+      {
+       "box": {
+        "x0": 72,
+        "x1": 540,
+        "y0": 120.5,
+        "y1": 160
+       },
+       "element": "body/3",
+       "end": 68,
+       "page": 1,
+       "start": 0
+      },
+      {
+       "element": "/elements/5/children/0/children/0",
+       "end": 7,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "/elements/5/children/0/children/1",
+       "end": 7,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "/elements/5/children/1/children/0",
+       "end": 2,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "/elements/5/children/1/children/1",
+       "end": 2,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "/elements/5/children/2/children/0",
+       "end": 2,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "/elements/5/children/2/children/1",
+       "end": 2,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "/elements/5/children/3/children/0",
+       "end": 2,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "/elements/5/children/3/children/1/children/0",
+       "end": 2,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "/elements/5/children/3/children/1/children/1",
+       "end": 10,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "body/5",
+       "end": 7,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "body/6",
+       "end": 14,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "body/7",
+       "end": 15,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "body/8",
+       "end": 5,
+       "page": 3,
+       "start": 0
+      },
+      {
+       "element": "body/9",
+       "end": 11,
+       "page": 3,
+       "start": 0
+      }
+     ],
+     "text": "Annual report\n\nThis report covers the year.\n\nSales\n\nSales rose by ten percent. Exports grew faster than the home market.\n\nQuarter | Revenue\nQ1 | 10\nQ2 | 20\nQ3 | 30\n(restated)\n\nRegions\n\nNorth: steady.\n\nSouth: growing.\n\nCosts\n\nCosts fell."
+    }
+   ],
+   "document": {
+    "elements": [
+     {
+      "page": 1,
+      "text": "ACME Corp — confidential",
+      "type": "page_header"
+     },
+     {
+      "box": {
+       "x0": 72,
+       "x1": 540,
+       "y0": 60,
+       "y1": 90
+      },
+      "id": "body/0",
+      "page": 1,
+      "text": "Annual report",
+      "type": "title"
+     },
+     {
+      "id": "body/1",
+      "page": 1,
+      "text": "This report covers the year.",
+      "type": "paragraph"
+     },
+     {
+      "id": "body/2",
+      "level": 1,
+      "page": 1,
+      "text": "Sales",
+      "type": "heading"
+     },
+     {
+      "box": {
+       "x0": 72,
+       "x1": 540,
+       "y0": 120.5,
+       "y1": 160
+      },
+      "id": "body/3",
+      "page": 1,
+      "text": "Sales rose by ten percent. Exports grew faster than the home market.",
+      "type": "paragraph"
+     },
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "text": "Quarter",
+          "type": "cell"
+         },
+         {
+          "text": "Revenue",
+          "type": "cell"
+         }
+        ],
+        "type": "row"
+       },
+       {
+        "children": [
+         {
+          "text": "Q1",
+          "type": "cell"
+         },
+         {
+          "text": "10",
+          "type": "cell"
+         }
+        ],
+        "type": "row"
+       },
+       {
+        "children": [
+         {
+          "text": "Q2",
+          "type": "cell"
+         },
+         {
+          "text": "20",
+          "type": "cell"
+         }
+        ],
+        "type": "row"
+       },
+       {
+        "children": [
+         {
+          "text": "Q3",
+          "type": "cell"
+         },
+         {
+          "children": [
+           {
+            "text": "30",
+            "type": "paragraph"
+           },
+           {
+            "text": "(restated)",
+            "type": "paragraph"
+           }
+          ],
+          "type": "cell"
+         }
+        ],
+        "type": "row"
+       }
+      ],
+      "id": "body/4",
+      "page": 2,
+      "type": "table"
+     },
+     {
+      "id": "body/5",
+      "level": 2,
+      "page": 2,
+      "text": "Regions",
+      "type": "heading"
+     },
+     {
+      "id": "body/6",
+      "page": 2,
+      "text": "North: steady.",
+      "type": "list_item"
+     },
+     {
+      "id": "body/7",
+      "page": 2,
+      "text": "South: growing.",
+      "type": "list_item"
+     },
+     {
+      "id": "body/8",
+      "level": 1,
+      "page": 3,
+      "text": "Costs",
+      "type": "heading"
+     },
+     {
+      "id": "body/9",
+      "page": 3,
+      "text": "Costs fell.",
+      "type": "paragraph"
+     },
+     {
+      "page": 3,
+      "text": "Page 3",
+      "type": "page_footer"
+     }
+    ]
+   },
+   "note": "report fits whole",
+   "params": {
+    "max_size": 2000,
+    "overlap": 0
+   },
+   "source": "reference"
+  },
+  {
+   "chunks": [
+    {
+     "headings": [
+      "Annual report"
+     ],
+     "overlap": 0,
+     "size": 43,
+     "spans": [
+      {
+       "box": {
+        "x0": 72,
+        "x1": 540,
+        "y0": 60,
+        "y1": 90
+       },
+       "element": "body/0",
+       "end": 13,
+       "page": 1,
+       "start": 0
+      },
+      {
+       "element": "body/1",
+       "end": 28,
+       "page": 1,
+       "start": 0
+      }
+     ],
+     "text": "Annual report\n\nThis report covers the year."
+    },
+    {
+     "headings": [
+      "Annual report",
+      "Sales"
+     ],
+     "overlap": 0,
+     "size": 75,
+     "spans": [
+      {
+       "element": "body/2",
+       "end": 5,
+       "page": 1,
+       "start": 0
+      },
+      {
+       "box": {
+        "x0": 72,
+        "x1": 540,
+        "y0": 120.5,
+        "y1": 160
+       },
+       "element": "body/3",
+       "end": 68,
+       "page": 1,
+       "start": 0
+      }
+     ],
+     "text": "Sales\n\nSales rose by ten percent. Exports grew faster than the home market."
+    },
+    {
+     "headings": [
+      "Annual report",
+      "Sales"
+     ],
+     "overlap": 0,
+     "size": 94,
+     "spans": [
+      {
+       "element": "/elements/5/children/0/children/0",
+       "end": 7,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "/elements/5/children/0/children/1",
+       "end": 7,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "/elements/5/children/1/children/0",
+       "end": 2,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "/elements/5/children/1/children/1",
+       "end": 2,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "/elements/5/children/2/children/0",
+       "end": 2,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "/elements/5/children/2/children/1",
+       "end": 2,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "/elements/5/children/3/children/0",
+       "end": 2,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "/elements/5/children/3/children/1/children/0",
+       "end": 2,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "/elements/5/children/3/children/1/children/1",
+       "end": 10,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "body/5",
+       "end": 7,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "body/6",
+       "end": 14,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "body/7",
+       "end": 15,
+       "page": 2,
+       "start": 0
+      }
+     ],
+     "text": "Quarter | Revenue\nQ1 | 10\nQ2 | 20\nQ3 | 30\n(restated)\n\nRegions\n\nNorth: steady.\n\nSouth: growing."
+    },
+    {
+     "headings": [
+      "Annual report",
+      "Costs"
+     ],
+     "overlap": 0,
+     "size": 18,
+     "spans": [
+      {
+       "element": "body/8",
+       "end": 5,
+       "page": 3,
+       "start": 0
+      },
+      {
+       "element": "body/9",
+       "end": 11,
+       "page": 3,
+       "start": 0
+      }
+     ],
+     "text": "Costs\n\nCosts fell."
+    }
+   ],
+   "document": {
+    "elements": [
+     {
+      "page": 1,
+      "text": "ACME Corp — confidential",
+      "type": "page_header"
+     },
+     {
+      "box": {
+       "x0": 72,
+       "x1": 540,
+       "y0": 60,
+       "y1": 90
+      },
+      "id": "body/0",
+      "page": 1,
+      "text": "Annual report",
+      "type": "title"
+     },
+     {
+      "id": "body/1",
+      "page": 1,
+      "text": "This report covers the year.",
+      "type": "paragraph"
+     },
+     {
+      "id": "body/2",
+      "level": 1,
+      "page": 1,
+      "text": "Sales",
+      "type": "heading"
+     },
+     {
+      "box": {
+       "x0": 72,
+       "x1": 540,
+       "y0": 120.5,
+       "y1": 160
+      },
+      "id": "body/3",
+      "page": 1,
+      "text": "Sales rose by ten percent. Exports grew faster than the home market.",
+      "type": "paragraph"
+     },
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "text": "Quarter",
+          "type": "cell"
+         },
+         {
+          "text": "Revenue",
+          "type": "cell"
+         }
+        ],
+        "type": "row"
+       },
+       {
+        "children": [
+         {
+          "text": "Q1",
+          "type": "cell"
+         },
+         {
+          "text": "10",
+          "type": "cell"
+         }
+        ],
+        "type": "row"
+       },
+       {
+        "children": [
+         {
+          "text": "Q2",
+          "type": "cell"
+         },
+         {
+          "text": "20",
+          "type": "cell"
+         }
+        ],
+        "type": "row"
+       },
+       {
+        "children": [
+         {
+          "text": "Q3",
+          "type": "cell"
+         },
+         {
+          "children": [
+           {
+            "text": "30",
+            "type": "paragraph"
+           },
+           {
+            "text": "(restated)",
+            "type": "paragraph"
+           }
+          ],
+          "type": "cell"
+         }
+        ],
+        "type": "row"
+       }
+      ],
+      "id": "body/4",
+      "page": 2,
+      "type": "table"
+     },
+     {
+      "id": "body/5",
+      "level": 2,
+      "page": 2,
+      "text": "Regions",
+      "type": "heading"
+     },
+     {
+      "id": "body/6",
+      "page": 2,
+      "text": "North: steady.",
+      "type": "list_item"
+     },
+     {
+      "id": "body/7",
+      "page": 2,
+      "text": "South: growing.",
+      "type": "list_item"
+     },
+     {
+      "id": "body/8",
+      "level": 1,
+      "page": 3,
+      "text": "Costs",
+      "type": "heading"
+     },
+     {
+      "id": "body/9",
+      "page": 3,
+      "text": "Costs fell.",
+      "type": "paragraph"
+     },
+     {
+      "page": 3,
+      "text": "Page 3",
+      "type": "page_footer"
+     }
+    ]
+   },
+   "note": "report by sections",
+   "params": {
+    "max_size": 120,
+    "overlap": 0
+   },
+   "source": "reference"
+  },
+  {
+   "chunks": [
+    {
+     "headings": [
+      "Annual report"
+     ],
+     "overlap": 0,
+     "size": 28,
+     "spans": [
+      {
+       "element": "body/1",
+       "end": 28,
+       "page": 1,
+       "start": 0
+      }
+     ],
+     "text": "This report covers the year."
+    },
+    {
+     "headings": [
+      "Annual report",
+      "Sales"
+     ],
+     "overlap": 0,
+     "size": 26,
+     "spans": [
+      {
+       "box": {
+        "x0": 72,
+        "x1": 540,
+        "y0": 120.5,
+        "y1": 160
+       },
+       "element": "body/3",
+       "end": 26,
+       "page": 1,
+       "start": 0
+      }
+     ],
+     "text": "Sales rose by ten percent."
+    },
+    {
+     "headings": [
+      "Annual report",
+      "Sales"
+     ],
+     "overlap": 0,
+     "size": 28,
+     "spans": [
+      {
+       "box": {
+        "x0": 72,
+        "x1": 540,
+        "y0": 120.5,
+        "y1": 160
+       },
+       "element": "body/3",
+       "end": 55,
+       "page": 1,
+       "start": 27
+      }
+     ],
+     "text": "Exports grew faster than the"
+    },
+    {
+     "headings": [
+      "Annual report",
+      "Sales"
+     ],
+     "overlap": 0,
+     "size": 12,
+     "spans": [
+      {
+       "box": {
+        "x0": 72,
+        "x1": 540,
+        "y0": 120.5,
+        "y1": 160
+       },
+       "element": "body/3",
+       "end": 68,
+       "page": 1,
+       "start": 56
+      }
+     ],
+     "text": "home market."
+    },
+    {
+     "headings": [
+      "Annual report",
+      "Sales"
+     ],
+     "overlap": 0,
+     "size": 25,
+     "spans": [
+      {
+       "element": "/elements/5/children/0/children/0",
+       "end": 7,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "/elements/5/children/0/children/1",
+       "end": 7,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "/elements/5/children/1/children/0",
+       "end": 2,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "/elements/5/children/1/children/1",
+       "end": 2,
+       "page": 2,
+       "start": 0
+      }
+     ],
+     "text": "Quarter | Revenue\nQ1 | 10"
+    },
+    {
+     "headings": [
+      "Annual report",
+      "Sales"
+     ],
+     "overlap": 0,
+     "size": 26,
+     "spans": [
+      {
+       "element": "/elements/5/children/2/children/0",
+       "end": 2,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "/elements/5/children/2/children/1",
+       "end": 2,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "/elements/5/children/3/children/0",
+       "end": 2,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "/elements/5/children/3/children/1/children/0",
+       "end": 2,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "/elements/5/children/3/children/1/children/1",
+       "end": 10,
+       "page": 2,
+       "start": 0
+      }
+     ],
+     "text": "Q2 | 20\nQ3 | 30\n(restated)"
+    },
+    {
+     "headings": [
+      "Annual report",
+      "Sales",
+      "Regions"
+     ],
+     "overlap": 0,
+     "size": 23,
+     "spans": [
+      {
+       "element": "body/5",
+       "end": 7,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "body/6",
+       "end": 14,
+       "page": 2,
+       "start": 0
+      }
+     ],
+     "text": "Regions\n\nNorth: steady."
+    },
+    {
+     "headings": [
+      "Annual report",
+      "Sales",
+      "Regions"
+     ],
+     "overlap": 0,
+     "size": 15,
+     "spans": [
+      {
+       "element": "body/7",
+       "end": 15,
+       "page": 2,
+       "start": 0
+      }
+     ],
+     "text": "South: growing."
+    },
+    {
+     "headings": [
+      "Annual report",
+      "Costs"
+     ],
+     "overlap": 0,
+     "size": 18,
+     "spans": [
+      {
+       "element": "body/8",
+       "end": 5,
+       "page": 3,
+       "start": 0
+      },
+      {
+       "element": "body/9",
+       "end": 11,
+       "page": 3,
+       "start": 0
+      }
+     ],
+     "text": "Costs\n\nCosts fell."
+    }
+   ],
+   "document": {
+    "elements": [
+     {
+      "page": 1,
+      "text": "ACME Corp — confidential",
+      "type": "page_header"
+     },
+     {
+      "box": {
+       "x0": 72,
+       "x1": 540,
+       "y0": 60,
+       "y1": 90
+      },
+      "id": "body/0",
+      "page": 1,
+      "text": "Annual report",
+      "type": "title"
+     },
+     {
+      "id": "body/1",
+      "page": 1,
+      "text": "This report covers the year.",
+      "type": "paragraph"
+     },
+     {
+      "id": "body/2",
+      "level": 1,
+      "page": 1,
+      "text": "Sales",
+      "type": "heading"
+     },
+     {
+      "box": {
+       "x0": 72,
+       "x1": 540,
+       "y0": 120.5,
+       "y1": 160
+      },
+      "id": "body/3",
+      "page": 1,
+      "text": "Sales rose by ten percent. Exports grew faster than the home market.",
+      "type": "paragraph"
+     },
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "text": "Quarter",
+          "type": "cell"
+         },
+         {
+          "text": "Revenue",
+          "type": "cell"
+         }
+        ],
+        "type": "row"
+       },
+       {
+        "children": [
+         {
+          "text": "Q1",
+          "type": "cell"
+         },
+         {
+          "text": "10",
+          "type": "cell"
+         }
+        ],
+        "type": "row"
+       },
+       {
+        "children": [
+         {
+          "text": "Q2",
+          "type": "cell"
+         },
+         {
+          "text": "20",
+          "type": "cell"
+         }
+        ],
+        "type": "row"
+       },
+       {
+        "children": [
+         {
+          "text": "Q3",
+          "type": "cell"
+         },
+         {
+          "children": [
+           {
+            "text": "30",
+            "type": "paragraph"
+           },
+           {
+            "text": "(restated)",
+            "type": "paragraph"
+           }
+          ],
+          "type": "cell"
+         }
+        ],
+        "type": "row"
+       }
+      ],
+      "id": "body/4",
+      "page": 2,
+      "type": "table"
+     },
+     {
+      "id": "body/5",
+      "level": 2,
+      "page": 2,
+      "text": "Regions",
+      "type": "heading"
+     },
+     {
+      "id": "body/6",
+      "page": 2,
+      "text": "North: steady.",
+      "type": "list_item"
+     },
+     {
+      "id": "body/7",
+      "page": 2,
+      "text": "South: growing.",
+      "type": "list_item"
+     },
+     {
+      "id": "body/8",
+      "level": 1,
+      "page": 3,
+      "text": "Costs",
+      "type": "heading"
+     },
+     {
+      "id": "body/9",
+      "page": 3,
+      "text": "Costs fell.",
+      "type": "paragraph"
+     },
+     {
+      "page": 3,
+      "text": "Page 3",
+      "type": "page_footer"
+     }
+    ]
+   },
+   "note": "report small chunks cut tables at rows and cells",
+   "params": {
+    "max_size": 30,
+    "overlap": 0
+   },
+   "source": "reference"
+  },
+  {
+   "chunks": [
+    {
+     "headings": [
+      "Annual report"
+     ],
+     "overlap": 0,
+     "size": 43,
+     "spans": [
+      {
+       "box": {
+        "x0": 72,
+        "x1": 540,
+        "y0": 60,
+        "y1": 90
+       },
+       "element": "body/0",
+       "end": 13,
+       "page": 1,
+       "start": 0
+      },
+      {
+       "element": "body/1",
+       "end": 28,
+       "page": 1,
+       "start": 0
+      }
+     ],
+     "text": "Annual report\n\nThis report covers the year."
+    },
+    {
+     "headings": [
+      "Annual report",
+      "Sales"
+     ],
+     "overlap": 0,
+     "size": 26,
+     "spans": [
+      {
+       "box": {
+        "x0": 72,
+        "x1": 540,
+        "y0": 120.5,
+        "y1": 160
+       },
+       "element": "body/3",
+       "end": 26,
+       "page": 1,
+       "start": 0
+      }
+     ],
+     "text": "Sales rose by ten percent."
+    },
+    {
+     "headings": [
+      "Annual report",
+      "Sales"
+     ],
+     "overlap": 27,
+     "size": 68,
+     "spans": [
+      {
+       "box": {
+        "x0": 72,
+        "x1": 540,
+        "y0": 120.5,
+        "y1": 160
+       },
+       "element": "body/3",
+       "end": 68,
+       "page": 1,
+       "start": 0
+      }
+     ],
+     "text": "Sales rose by ten percent. Exports grew faster than the home market."
+    },
+    {
+     "headings": [
+      "Annual report",
+      "Sales"
+     ],
+     "overlap": 30,
+     "size": 63,
+     "spans": [
+      {
+       "box": {
+        "x0": 72,
+        "x1": 540,
+        "y0": 120.5,
+        "y1": 160
+       },
+       "element": "body/3",
+       "end": 68,
+       "page": 1,
+       "start": 40
+      },
+      {
+       "element": "/elements/5/children/0/children/0",
+       "end": 7,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "/elements/5/children/0/children/1",
+       "end": 7,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "/elements/5/children/1/children/0",
+       "end": 2,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "/elements/5/children/1/children/1",
+       "end": 2,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "/elements/5/children/2/children/0",
+       "end": 2,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "/elements/5/children/2/children/1",
+       "end": 2,
+       "page": 2,
+       "start": 0
+      }
+     ],
+     "text": "faster than the home market.\n\nQuarter | Revenue\nQ1 | 10\nQ2 | 20"
+    },
+    {
+     "headings": [
+      "Annual report",
+      "Sales"
+     ],
+     "overlap": 16,
+     "size": 34,
+     "spans": [
+      {
+       "element": "/elements/5/children/1/children/0",
+       "end": 2,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "/elements/5/children/1/children/1",
+       "end": 2,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "/elements/5/children/2/children/0",
+       "end": 2,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "/elements/5/children/2/children/1",
+       "end": 2,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "/elements/5/children/3/children/0",
+       "end": 2,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "/elements/5/children/3/children/1/children/0",
+       "end": 2,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "/elements/5/children/3/children/1/children/1",
+       "end": 10,
+       "page": 2,
+       "start": 0
+      }
+     ],
+     "text": "Q1 | 10\nQ2 | 20\nQ3 | 30\n(restated)"
+    },
+    {
+     "headings": [
+      "Annual report",
+      "Sales",
+      "Regions"
+     ],
+     "overlap": 0,
+     "size": 40,
+     "spans": [
+      {
+       "element": "body/5",
+       "end": 7,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "body/6",
+       "end": 14,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "body/7",
+       "end": 15,
+       "page": 2,
+       "start": 0
+      }
+     ],
+     "text": "Regions\n\nNorth: steady.\n\nSouth: growing."
+    },
+    {
+     "headings": [
+      "Annual report",
+      "Costs"
+     ],
+     "overlap": 0,
+     "size": 18,
+     "spans": [
+      {
+       "element": "body/8",
+       "end": 5,
+       "page": 3,
+       "start": 0
+      },
+      {
+       "element": "body/9",
+       "end": 11,
+       "page": 3,
+       "start": 0
+      }
+     ],
+     "text": "Costs\n\nCosts fell."
+    }
+   ],
+   "document": {
+    "elements": [
+     {
+      "page": 1,
+      "text": "ACME Corp — confidential",
+      "type": "page_header"
+     },
+     {
+      "box": {
+       "x0": 72,
+       "x1": 540,
+       "y0": 60,
+       "y1": 90
+      },
+      "id": "body/0",
+      "page": 1,
+      "text": "Annual report",
+      "type": "title"
+     },
+     {
+      "id": "body/1",
+      "page": 1,
+      "text": "This report covers the year.",
+      "type": "paragraph"
+     },
+     {
+      "id": "body/2",
+      "level": 1,
+      "page": 1,
+      "text": "Sales",
+      "type": "heading"
+     },
+     {
+      "box": {
+       "x0": 72,
+       "x1": 540,
+       "y0": 120.5,
+       "y1": 160
+      },
+      "id": "body/3",
+      "page": 1,
+      "text": "Sales rose by ten percent. Exports grew faster than the home market.",
+      "type": "paragraph"
+     },
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "text": "Quarter",
+          "type": "cell"
+         },
+         {
+          "text": "Revenue",
+          "type": "cell"
+         }
+        ],
+        "type": "row"
+       },
+       {
+        "children": [
+         {
+          "text": "Q1",
+          "type": "cell"
+         },
+         {
+          "text": "10",
+          "type": "cell"
+         }
+        ],
+        "type": "row"
+       },
+       {
+        "children": [
+         {
+          "text": "Q2",
+          "type": "cell"
+         },
+         {
+          "text": "20",
+          "type": "cell"
+         }
+        ],
+        "type": "row"
+       },
+       {
+        "children": [
+         {
+          "text": "Q3",
+          "type": "cell"
+         },
+         {
+          "children": [
+           {
+            "text": "30",
+            "type": "paragraph"
+           },
+           {
+            "text": "(restated)",
+            "type": "paragraph"
+           }
+          ],
+          "type": "cell"
+         }
+        ],
+        "type": "row"
+       }
+      ],
+      "id": "body/4",
+      "page": 2,
+      "type": "table"
+     },
+     {
+      "id": "body/5",
+      "level": 2,
+      "page": 2,
+      "text": "Regions",
+      "type": "heading"
+     },
+     {
+      "id": "body/6",
+      "page": 2,
+      "text": "North: steady.",
+      "type": "list_item"
+     },
+     {
+      "id": "body/7",
+      "page": 2,
+      "text": "South: growing.",
+      "type": "list_item"
+     },
+     {
+      "id": "body/8",
+      "level": 1,
+      "page": 3,
+      "text": "Costs",
+      "type": "heading"
+     },
+     {
+      "id": "body/9",
+      "page": 3,
+      "text": "Costs fell.",
+      "type": "paragraph"
+     },
+     {
+      "page": 3,
+      "text": "Page 3",
+      "type": "page_footer"
+     }
+    ]
+   },
+   "note": "report with overlap",
+   "params": {
+    "max_size": 80,
+    "overlap": 30
+   },
+   "source": "reference"
+  },
+  {
+   "chunks": [
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 24,
+     "spans": [
+      {
+       "element": "/elements/0",
+       "end": 24,
+       "page": 1,
+       "start": 0
+      }
+     ],
+     "text": "ACME Corp — confidential"
+    },
+    {
+     "headings": [
+      "Annual report"
+     ],
+     "overlap": 0,
+     "size": 43,
+     "spans": [
+      {
+       "box": {
+        "x0": 72,
+        "x1": 540,
+        "y0": 60,
+        "y1": 90
+       },
+       "element": "body/0",
+       "end": 13,
+       "page": 1,
+       "start": 0
+      },
+      {
+       "element": "body/1",
+       "end": 28,
+       "page": 1,
+       "start": 0
+      }
+     ],
+     "text": "Annual report\n\nThis report covers the year."
+    },
+    {
+     "headings": [
+      "Annual report",
+      "Sales"
+     ],
+     "overlap": 0,
+     "size": 75,
+     "spans": [
+      {
+       "element": "body/2",
+       "end": 5,
+       "page": 1,
+       "start": 0
+      },
+      {
+       "box": {
+        "x0": 72,
+        "x1": 540,
+        "y0": 120.5,
+        "y1": 160
+       },
+       "element": "body/3",
+       "end": 68,
+       "page": 1,
+       "start": 0
+      }
+     ],
+     "text": "Sales\n\nSales rose by ten percent. Exports grew faster than the home market."
+    },
+    {
+     "headings": [
+      "Annual report",
+      "Sales"
+     ],
+     "overlap": 0,
+     "size": 94,
+     "spans": [
+      {
+       "element": "/elements/5/children/0/children/0",
+       "end": 7,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "/elements/5/children/0/children/1",
+       "end": 7,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "/elements/5/children/1/children/0",
+       "end": 2,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "/elements/5/children/1/children/1",
+       "end": 2,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "/elements/5/children/2/children/0",
+       "end": 2,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "/elements/5/children/2/children/1",
+       "end": 2,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "/elements/5/children/3/children/0",
+       "end": 2,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "/elements/5/children/3/children/1/children/0",
+       "end": 2,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "/elements/5/children/3/children/1/children/1",
+       "end": 10,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "body/5",
+       "end": 7,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "body/6",
+       "end": 14,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "body/7",
+       "end": 15,
+       "page": 2,
+       "start": 0
+      }
+     ],
+     "text": "Quarter | Revenue\nQ1 | 10\nQ2 | 20\nQ3 | 30\n(restated)\n\nRegions\n\nNorth: steady.\n\nSouth: growing."
+    },
+    {
+     "headings": [
+      "Annual report",
+      "Costs"
+     ],
+     "overlap": 0,
+     "size": 26,
+     "spans": [
+      {
+       "element": "body/8",
+       "end": 5,
+       "page": 3,
+       "start": 0
+      },
+      {
+       "element": "body/9",
+       "end": 11,
+       "page": 3,
+       "start": 0
+      },
+      {
+       "element": "/elements/11",
+       "end": 6,
+       "page": 3,
+       "start": 0
+      }
+     ],
+     "text": "Costs\n\nCosts fell.\n\nPage 3"
+    }
+   ],
+   "document": {
+    "elements": [
+     {
+      "page": 1,
+      "text": "ACME Corp — confidential",
+      "type": "page_header"
+     },
+     {
+      "box": {
+       "x0": 72,
+       "x1": 540,
+       "y0": 60,
+       "y1": 90
+      },
+      "id": "body/0",
+      "page": 1,
+      "text": "Annual report",
+      "type": "title"
+     },
+     {
+      "id": "body/1",
+      "page": 1,
+      "text": "This report covers the year.",
+      "type": "paragraph"
+     },
+     {
+      "id": "body/2",
+      "level": 1,
+      "page": 1,
+      "text": "Sales",
+      "type": "heading"
+     },
+     {
+      "box": {
+       "x0": 72,
+       "x1": 540,
+       "y0": 120.5,
+       "y1": 160
+      },
+      "id": "body/3",
+      "page": 1,
+      "text": "Sales rose by ten percent. Exports grew faster than the home market.",
+      "type": "paragraph"
+     },
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "text": "Quarter",
+          "type": "cell"
+         },
+         {
+          "text": "Revenue",
+          "type": "cell"
+         }
+        ],
+        "type": "row"
+       },
+       {
+        "children": [
+         {
+          "text": "Q1",
+          "type": "cell"
+         },
+         {
+          "text": "10",
+          "type": "cell"
+         }
+        ],
+        "type": "row"
+       },
+       {
+        "children": [
+         {
+          "text": "Q2",
+          "type": "cell"
+         },
+         {
+          "text": "20",
+          "type": "cell"
+         }
+        ],
+        "type": "row"
+       },
+       {
+        "children": [
+         {
+          "text": "Q3",
+          "type": "cell"
+         },
+         {
+          "children": [
+           {
+            "text": "30",
+            "type": "paragraph"
+           },
+           {
+            "text": "(restated)",
+            "type": "paragraph"
+           }
+          ],
+          "type": "cell"
+         }
+        ],
+        "type": "row"
+       }
+      ],
+      "id": "body/4",
+      "page": 2,
+      "type": "table"
+     },
+     {
+      "id": "body/5",
+      "level": 2,
+      "page": 2,
+      "text": "Regions",
+      "type": "heading"
+     },
+     {
+      "id": "body/6",
+      "page": 2,
+      "text": "North: steady.",
+      "type": "list_item"
+     },
+     {
+      "id": "body/7",
+      "page": 2,
+      "text": "South: growing.",
+      "type": "list_item"
+     },
+     {
+      "id": "body/8",
+      "level": 1,
+      "page": 3,
+      "text": "Costs",
+      "type": "heading"
+     },
+     {
+      "id": "body/9",
+      "page": 3,
+      "text": "Costs fell.",
+      "type": "paragraph"
+     },
+     {
+      "page": 3,
+      "text": "Page 3",
+      "type": "page_footer"
+     }
+    ]
+   },
+   "note": "report keeps page headers and footers when skip is empty",
+   "params": {
+    "max_size": 120,
+    "overlap": 0,
+    "skip": []
+   },
+   "source": "reference"
+  },
+  {
+   "chunks": [
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 24,
+     "spans": [
+      {
+       "element": "/elements/0",
+       "end": 24,
+       "page": 1,
+       "start": 0
+      }
+     ],
+     "text": "ACME Corp — confidential"
+    },
+    {
+     "headings": [
+      "Annual report"
+     ],
+     "overlap": 0,
+     "size": 43,
+     "spans": [
+      {
+       "box": {
+        "x0": 72,
+        "x1": 540,
+        "y0": 60,
+        "y1": 90
+       },
+       "element": "body/0",
+       "end": 13,
+       "page": 1,
+       "start": 0
+      },
+      {
+       "element": "body/1",
+       "end": 28,
+       "page": 1,
+       "start": 0
+      }
+     ],
+     "text": "Annual report\n\nThis report covers the year."
+    },
+    {
+     "headings": [
+      "Annual report"
+     ],
+     "overlap": 0,
+     "size": 112,
+     "spans": [
+      {
+       "element": "body/2",
+       "end": 5,
+       "page": 1,
+       "start": 0
+      },
+      {
+       "box": {
+        "x0": 72,
+        "x1": 540,
+        "y0": 120.5,
+        "y1": 160
+       },
+       "element": "body/3",
+       "end": 68,
+       "page": 1,
+       "start": 0
+      },
+      {
+       "element": "body/5",
+       "end": 7,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "body/8",
+       "end": 5,
+       "page": 3,
+       "start": 0
+      },
+      {
+       "element": "body/9",
+       "end": 11,
+       "page": 3,
+       "start": 0
+      },
+      {
+       "element": "/elements/11",
+       "end": 6,
+       "page": 3,
+       "start": 0
+      }
+     ],
+     "text": "Sales\n\nSales rose by ten percent. Exports grew faster than the home market.\n\nRegions\n\nCosts\n\nCosts fell.\n\nPage 3"
+    }
+   ],
+   "document": {
+    "elements": [
+     {
+      "page": 1,
+      "text": "ACME Corp — confidential",
+      "type": "page_header"
+     },
+     {
+      "box": {
+       "x0": 72,
+       "x1": 540,
+       "y0": 60,
+       "y1": 90
+      },
+      "id": "body/0",
+      "page": 1,
+      "text": "Annual report",
+      "type": "title"
+     },
+     {
+      "id": "body/1",
+      "page": 1,
+      "text": "This report covers the year.",
+      "type": "paragraph"
+     },
+     {
+      "id": "body/2",
+      "level": 1,
+      "page": 1,
+      "text": "Sales",
+      "type": "heading"
+     },
+     {
+      "box": {
+       "x0": 72,
+       "x1": 540,
+       "y0": 120.5,
+       "y1": 160
+      },
+      "id": "body/3",
+      "page": 1,
+      "text": "Sales rose by ten percent. Exports grew faster than the home market.",
+      "type": "paragraph"
+     },
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "text": "Quarter",
+          "type": "cell"
+         },
+         {
+          "text": "Revenue",
+          "type": "cell"
+         }
+        ],
+        "type": "row"
+       },
+       {
+        "children": [
+         {
+          "text": "Q1",
+          "type": "cell"
+         },
+         {
+          "text": "10",
+          "type": "cell"
+         }
+        ],
+        "type": "row"
+       },
+       {
+        "children": [
+         {
+          "text": "Q2",
+          "type": "cell"
+         },
+         {
+          "text": "20",
+          "type": "cell"
+         }
+        ],
+        "type": "row"
+       },
+       {
+        "children": [
+         {
+          "text": "Q3",
+          "type": "cell"
+         },
+         {
+          "children": [
+           {
+            "text": "30",
+            "type": "paragraph"
+           },
+           {
+            "text": "(restated)",
+            "type": "paragraph"
+           }
+          ],
+          "type": "cell"
+         }
+        ],
+        "type": "row"
+       }
+      ],
+      "id": "body/4",
+      "page": 2,
+      "type": "table"
+     },
+     {
+      "id": "body/5",
+      "level": 2,
+      "page": 2,
+      "text": "Regions",
+      "type": "heading"
+     },
+     {
+      "id": "body/6",
+      "page": 2,
+      "text": "North: steady.",
+      "type": "list_item"
+     },
+     {
+      "id": "body/7",
+      "page": 2,
+      "text": "South: growing.",
+      "type": "list_item"
+     },
+     {
+      "id": "body/8",
+      "level": 1,
+      "page": 3,
+      "text": "Costs",
+      "type": "heading"
+     },
+     {
+      "id": "body/9",
+      "page": 3,
+      "text": "Costs fell.",
+      "type": "paragraph"
+     },
+     {
+      "page": 3,
+      "text": "Page 3",
+      "type": "page_footer"
+     }
+    ]
+   },
+   "note": "report skips tables and list items",
+   "params": {
+    "max_size": 120,
+    "overlap": 0,
+    "skip": [
+     "table",
+     "list_item"
+    ]
+   },
+   "source": "reference"
+  },
+  {
+   "chunks": [
+    {
+     "headings": [
+      "Roadmap"
+     ],
+     "overlap": 0,
+     "size": 32,
+     "spans": [
+      {
+       "element": "/elements/0/children/0",
+       "end": 7,
+       "page": 1,
+       "start": 0
+      },
+      {
+       "element": "/elements/0/children/1",
+       "end": 23,
+       "page": 1,
+       "start": 0
+      }
+     ],
+     "text": "Roadmap\n\nShip the first version."
+    },
+    {
+     "headings": [
+      "Roadmap"
+     ],
+     "overlap": 0,
+     "size": 22,
+     "spans": [
+      {
+       "element": "/elements/0/children/2",
+       "end": 22,
+       "page": 1,
+       "start": 0
+      }
+     ],
+     "text": "Measure, then improve."
+    },
+    {
+     "headings": [
+      "Risks"
+     ],
+     "overlap": 0,
+     "size": 30,
+     "spans": [
+      {
+       "element": "/elements/1/children/0",
+       "end": 5,
+       "page": 2,
+       "start": 0
+      },
+      {
+       "element": "/elements/1/children/2",
+       "end": 23,
+       "page": 2,
+       "start": 0
+      }
+     ],
+     "text": "Risks\n\nLate data. Few testers."
+    }
+   ],
+   "document": {
+    "elements": [
+     {
+      "children": [
+       {
+        "level": 1,
+        "text": "Roadmap",
+        "type": "heading"
+       },
+       {
+        "text": "Ship the first version.",
+        "type": "paragraph"
+       },
+       {
+        "text": "Measure, then improve.",
+        "type": "paragraph"
+       }
+      ],
+      "page": 1,
+      "type": "group"
+     },
+     {
+      "children": [
+       {
+        "level": 1,
+        "text": "Risks",
+        "type": "heading"
+       },
+       {
+        "type": "paragraph"
+       },
+       {
+        "text": "Late data. Few testers.",
+        "type": "paragraph"
+       }
+      ],
+      "page": 2,
+      "type": "group"
+     }
+    ]
+   },
+   "note": "slides as groups with their pages",
+   "params": {
+    "max_size": 40,
+    "overlap": 0
+   },
+   "source": "reference"
+  },
+  {
+   "chunks": [
+    {
+     "headings": [
+      "第一章 总则"
+     ],
+     "overlap": 0,
+     "size": 24,
+     "spans": [
+      {
+       "element": "/elements/1",
+       "end": 24,
+       "start": 0
+      }
+     ],
+     "text": "为了规范管理，制定本办法。本办法适用于全体员工。"
+    },
+    {
+     "headings": [
+      "第二章 附则"
+     ],
+     "overlap": 0,
+     "size": 20,
+     "spans": [
+      {
+       "element": "/elements/2",
+       "end": 6,
+       "start": 0
+      },
+      {
+       "element": "/elements/3",
+       "end": 12,
+       "start": 0
+      }
+     ],
+     "text": "第二章 附则\n\n本办法自发布之日起施行。"
+    }
+   ],
+   "document": {
+    "elements": [
+     {
+      "level": 1,
+      "text": "第一章 总则",
+      "type": "heading"
+     },
+     {
+      "text": "为了规范管理，制定本办法。本办法适用于全体员工。",
+      "type": "paragraph"
+     },
+     {
+      "level": 1,
+      "text": "第二章 附则",
+      "type": "heading"
+     },
+     {
+      "text": "本办法自发布之日起施行。",
+      "type": "paragraph"
+     }
+    ]
+   },
+   "note": "Chinese regulation by chapters",
+   "params": {
+    "max_size": 30,
+    "overlap": 0
+   },
+   "source": "reference"
+  },
+  {
+   "chunks": [
+    {
+     "headings": [
+      "第一章 总则"
+     ],
+     "overlap": 0,
+     "size": 11,
+     "spans": [
+      {
+       "element": "/elements/1",
+       "end": 11,
+       "start": 0
+      }
+     ],
+     "text": "为了规范管理，制定本办"
+    },
+    {
+     "headings": [
+      "第一章 总则"
+     ],
+     "overlap": 8,
+     "size": 10,
+     "spans": [
+      {
+       "element": "/elements/1",
+       "end": 13,
+       "start": 3
+      }
+     ],
+     "text": "范管理，制定本办法。"
+    },
+    {
+     "headings": [
+      "第一章 总则"
+     ],
+     "overlap": 2,
+     "size": 13,
+     "spans": [
+      {
+       "element": "/elements/1",
+       "end": 24,
+       "start": 11
+      }
+     ],
+     "text": "法。本办法适用于全体员工。"
+    },
+    {
+     "headings": [
+      "第二章 附则"
+     ],
+     "overlap": 0,
+     "size": 12,
+     "spans": [
+      {
+       "element": "/elements/3",
+       "end": 12,
+       "start": 0
+      }
+     ],
+     "text": "本办法自发布之日起施行。"
+    }
+   ],
+   "document": {
+    "elements": [
+     {
+      "level": 1,
+      "text": "第一章 总则",
+      "type": "heading"
+     },
+     {
+      "text": "为了规范管理，制定本办法。本办法适用于全体员工。",
+      "type": "paragraph"
+     },
+     {
+      "level": 1,
+      "text": "第二章 附则",
+      "type": "heading"
+     },
+     {
+      "text": "本办法自发布之日起施行。",
+      "type": "paragraph"
+     }
+    ]
+   },
+   "note": "Chinese regulation with overlap",
+   "params": {
+    "max_size": 20,
+    "overlap": 8
+   },
+   "source": "reference"
+  },
+  {
+   "chunks": [
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 14,
+     "spans": [
+      {
+       "element": "/elements/0",
+       "end": 14,
+       "start": 0
+      }
+     ],
+     "text": "A margin note."
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 28,
+     "spans": [
+      {
+       "element": "/elements/1/children/0",
+       "end": 28,
+       "start": 0
+      }
+     ],
+     "text": "Inside an unknown container."
+    },
+    {
+     "headings": [
+      "No level given"
+     ],
+     "overlap": 0,
+     "size": 25,
+     "spans": [
+      {
+       "element": "/elements/2",
+       "end": 14,
+       "start": 0
+      },
+      {
+       "element": "/elements/3",
+       "end": 9,
+       "start": 0
+      }
+     ],
+     "text": "No level given\n\nUnder it."
+    }
+   ],
+   "document": {
+    "elements": [
+     {
+      "text": "A margin note.",
+      "type": "sidenote"
+     },
+     {
+      "children": [
+       {
+        "text": "Inside an unknown container.",
+        "type": "paragraph"
+       }
+      ],
+      "type": "slide_frame"
+     },
+     {
+      "text": "No level given",
+      "type": "heading"
+     },
+     {
+      "text": "Under it.",
+      "type": "paragraph"
+     }
+    ]
+   },
+   "note": "unknown types read as text or groups; a heading without level is level 1",
+   "params": {
+    "max_size": 40,
+    "overlap": 0
+   },
+   "source": "reference"
+  },
+  {
+   "chunks": [
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 6,
+     "spans": [
+      {
+       "element": "/elements/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0/children/0",
+       "end": 6,
+       "start": 0
+      }
+     ],
+     "text": "bottom"
+    }
+   ],
+   "document": {
+    "elements": [
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "children": [
+               {
+                "children": [
+                 {
+                  "children": [
+                   {
+                    "children": [
+                     {
+                      "children": [
+                       {
+                        "children": [
+                         {
+                          "children": [
+                           {
+                            "children": [
+                             {
+                              "children": [
+                               {
+                                "children": [
+                                 {
+                                  "children": [
+                                   {
+                                    "children": [
+                                     {
+                                      "children": [
+                                       {
+                                        "children": [
+                                         {
+                                          "children": [
+                                           {
+                                            "children": [
+                                             {
+                                              "children": [
+                                               {
+                                                "children": [
+                                                 {
+                                                  "children": [
+                                                   {
+                                                    "children": [
+                                                     {
+                                                      "children": [
+                                                       {
+                                                        "children": [
+                                                         {
+                                                          "children": [
+                                                           {
+                                                            "children": [
+                                                             {
+                                                              "children": [
+                                                               {
+                                                                "children": [
+                                                                 {
+                                                                  "children": [
+                                                                   {
+                                                                    "children": [
+                                                                     {
+                                                                      "children": [
+                                                                       {
+                                                                        "children": [
+                                                                         {
+                                                                          "children": [
+                                                                           {
+                                                                            "children": [
+                                                                             {
+                                                                              "children": [
+                                                                               {
+                                                                                "children": [
+                                                                                 {
+                                                                                  "children": [
+                                                                                   {
+                                                                                    "children": [
+                                                                                     {
+                                                                                      "children": [
+                                                                                       {
+                                                                                        "children": [
+                                                                                         {
+                                                                                          "children": [
+                                                                                           {
+                                                                                            "children": [
+                                                                                             {
+                                                                                              "children": [
+                                                                                               {
+                                                                                                "children": [
+                                                                                                 {
+                                                                                                  "children": [
+                                                                                                   {
+                                                                                                    "children": [
+                                                                                                     {
+                                                                                                      "children": [
+                                                                                                       {
+                                                                                                        "children": [
+                                                                                                         {
+                                                                                                          "children": [
+                                                                                                           {
+                                                                                                            "children": [
+                                                                                                             {
+                                                                                                              "children": [
+                                                                                                               {
+                                                                                                                "children": [
+                                                                                                                 {
+                                                                                                                  "children": [
+                                                                                                                   {
+                                                                                                                    "children": [
+                                                                                                                     {
+                                                                                                                      "children": [
+                                                                                                                       {
+                                                                                                                        "children": [
+                                                                                                                         {
+                                                                                                                          "children": [
+                                                                                                                           {
+                                                                                                                            "children": [
+                                                                                                                             {
+                                                                                                                              "children": [
+                                                                                                                               {
+                                                                                                                                "children": [
+                                                                                                                                 {
+                                                                                                                                  "children": [
+                                                                                                                                   {
+                                                                                                                                    "text": "bottom",
+                                                                                                                                    "type": "paragraph"
+                                                                                                                                   }
+                                                                                                                                  ],
+                                                                                                                                  "type": "group"
+                                                                                                                                 }
+                                                                                                                                ],
+                                                                                                                                "type": "group"
+                                                                                                                               }
+                                                                                                                              ],
+                                                                                                                              "type": "group"
+                                                                                                                             }
+                                                                                                                            ],
+                                                                                                                            "type": "group"
+                                                                                                                           }
+                                                                                                                          ],
+                                                                                                                          "type": "group"
+                                                                                                                         }
+                                                                                                                        ],
+                                                                                                                        "type": "group"
+                                                                                                                       }
+                                                                                                                      ],
+                                                                                                                      "type": "group"
+                                                                                                                     }
+                                                                                                                    ],
+                                                                                                                    "type": "group"
+                                                                                                                   }
+                                                                                                                  ],
+                                                                                                                  "type": "group"
+                                                                                                                 }
+                                                                                                                ],
+                                                                                                                "type": "group"
+                                                                                                               }
+                                                                                                              ],
+                                                                                                              "type": "group"
+                                                                                                             }
+                                                                                                            ],
+                                                                                                            "type": "group"
+                                                                                                           }
+                                                                                                          ],
+                                                                                                          "type": "group"
+                                                                                                         }
+                                                                                                        ],
+                                                                                                        "type": "group"
+                                                                                                       }
+                                                                                                      ],
+                                                                                                      "type": "group"
+                                                                                                     }
+                                                                                                    ],
+                                                                                                    "type": "group"
+                                                                                                   }
+                                                                                                  ],
+                                                                                                  "type": "group"
+                                                                                                 }
+                                                                                                ],
+                                                                                                "type": "group"
+                                                                                               }
+                                                                                              ],
+                                                                                              "type": "group"
+                                                                                             }
+                                                                                            ],
+                                                                                            "type": "group"
+                                                                                           }
+                                                                                          ],
+                                                                                          "type": "group"
+                                                                                         }
+                                                                                        ],
+                                                                                        "type": "group"
+                                                                                       }
+                                                                                      ],
+                                                                                      "type": "group"
+                                                                                     }
+                                                                                    ],
+                                                                                    "type": "group"
+                                                                                   }
+                                                                                  ],
+                                                                                  "type": "group"
+                                                                                 }
+                                                                                ],
+                                                                                "type": "group"
+                                                                               }
+                                                                              ],
+                                                                              "type": "group"
+                                                                             }
+                                                                            ],
+                                                                            "type": "group"
+                                                                           }
+                                                                          ],
+                                                                          "type": "group"
+                                                                         }
+                                                                        ],
+                                                                        "type": "group"
+                                                                       }
+                                                                      ],
+                                                                      "type": "group"
+                                                                     }
+                                                                    ],
+                                                                    "type": "group"
+                                                                   }
+                                                                  ],
+                                                                  "type": "group"
+                                                                 }
+                                                                ],
+                                                                "type": "group"
+                                                               }
+                                                              ],
+                                                              "type": "group"
+                                                             }
+                                                            ],
+                                                            "type": "group"
+                                                           }
+                                                          ],
+                                                          "type": "group"
+                                                         }
+                                                        ],
+                                                        "type": "group"
+                                                       }
+                                                      ],
+                                                      "type": "group"
+                                                     }
+                                                    ],
+                                                    "type": "group"
+                                                   }
+                                                  ],
+                                                  "type": "group"
+                                                 }
+                                                ],
+                                                "type": "group"
+                                               }
+                                              ],
+                                              "type": "group"
+                                             }
+                                            ],
+                                            "type": "group"
+                                           }
+                                          ],
+                                          "type": "group"
+                                         }
+                                        ],
+                                        "type": "group"
+                                       }
+                                      ],
+                                      "type": "group"
+                                     }
+                                    ],
+                                    "type": "group"
+                                   }
+                                  ],
+                                  "type": "group"
+                                 }
+                                ],
+                                "type": "group"
+                               }
+                              ],
+                              "type": "group"
+                             }
+                            ],
+                            "type": "group"
+                           }
+                          ],
+                          "type": "group"
+                         }
+                        ],
+                        "type": "group"
+                       }
+                      ],
+                      "type": "group"
+                     }
+                    ],
+                    "type": "group"
+                   }
+                  ],
+                  "type": "group"
+                 }
+                ],
+                "type": "group"
+               }
+              ],
+              "type": "group"
+             }
+            ],
+            "type": "group"
+           }
+          ],
+          "type": "group"
+         }
+        ],
+        "type": "group"
+       }
+      ],
+      "type": "group"
+     }
+    ]
+   },
+   "note": "elements 64 levels deep",
+   "params": {
+    "max_size": 20,
+    "overlap": 0
+   },
+   "source": "reference"
+  },
+  {
+   "chunks": [],
+   "document": {
+    "elements": [
+     {
+      "children": [
+       {
+        "children": [
+         {
+          "children": [
+           {
+            "children": [
+             {
+              "children": [
+               {
+                "children": [
+                 {
+                  "children": [
+                   {
+                    "children": [
+                     {
+                      "children": [
+                       {
+                        "children": [
+                         {
+                          "children": [
+                           {
+                            "children": [
+                             {
+                              "children": [
+                               {
+                                "children": [
+                                 {
+                                  "children": [
+                                   {
+                                    "children": [
+                                     {
+                                      "children": [
+                                       {
+                                        "children": [
+                                         {
+                                          "children": [
+                                           {
+                                            "children": [
+                                             {
+                                              "children": [
+                                               {
+                                                "children": [
+                                                 {
+                                                  "children": [
+                                                   {
+                                                    "children": [
+                                                     {
+                                                      "children": [
+                                                       {
+                                                        "children": [
+                                                         {
+                                                          "children": [
+                                                           {
+                                                            "children": [
+                                                             {
+                                                              "children": [
+                                                               {
+                                                                "children": [
+                                                                 {
+                                                                  "children": [
+                                                                   {
+                                                                    "children": [
+                                                                     {
+                                                                      "children": [
+                                                                       {
+                                                                        "children": [
+                                                                         {
+                                                                          "children": [
+                                                                           {
+                                                                            "children": [
+                                                                             {
+                                                                              "children": [
+                                                                               {
+                                                                                "children": [
+                                                                                 {
+                                                                                  "children": [
+                                                                                   {
+                                                                                    "children": [
+                                                                                     {
+                                                                                      "children": [
+                                                                                       {
+                                                                                        "children": [
+                                                                                         {
+                                                                                          "children": [
+                                                                                           {
+                                                                                            "children": [
+                                                                                             {
+                                                                                              "children": [
+                                                                                               {
+                                                                                                "children": [
+                                                                                                 {
+                                                                                                  "children": [
+                                                                                                   {
+                                                                                                    "children": [
+                                                                                                     {
+                                                                                                      "children": [
+                                                                                                       {
+                                                                                                        "children": [
+                                                                                                         {
+                                                                                                          "children": [
+                                                                                                           {
+                                                                                                            "children": [
+                                                                                                             {
+                                                                                                              "children": [
+                                                                                                               {
+                                                                                                                "children": [
+                                                                                                                 {
+                                                                                                                  "children": [
+                                                                                                                   {
+                                                                                                                    "children": [
+                                                                                                                     {
+                                                                                                                      "children": [
+                                                                                                                       {
+                                                                                                                        "children": [
+                                                                                                                         {
+                                                                                                                          "children": [
+                                                                                                                           {
+                                                                                                                            "children": [
+                                                                                                                             {
+                                                                                                                              "children": [
+                                                                                                                               {
+                                                                                                                                "children": [
+                                                                                                                                 {
+                                                                                                                                  "children": [
+                                                                                                                                   {
+                                                                                                                                    "children": [
+                                                                                                                                     {
+                                                                                                                                      "text": "bottom",
+                                                                                                                                      "type": "paragraph"
+                                                                                                                                     }
+                                                                                                                                    ],
+                                                                                                                                    "type": "group"
+                                                                                                                                   }
+                                                                                                                                  ],
+                                                                                                                                  "type": "group"
+                                                                                                                                 }
+                                                                                                                                ],
+                                                                                                                                "type": "group"
+                                                                                                                               }
+                                                                                                                              ],
+                                                                                                                              "type": "group"
+                                                                                                                             }
+                                                                                                                            ],
+                                                                                                                            "type": "group"
+                                                                                                                           }
+                                                                                                                          ],
+                                                                                                                          "type": "group"
+                                                                                                                         }
+                                                                                                                        ],
+                                                                                                                        "type": "group"
+                                                                                                                       }
+                                                                                                                      ],
+                                                                                                                      "type": "group"
+                                                                                                                     }
+                                                                                                                    ],
+                                                                                                                    "type": "group"
+                                                                                                                   }
+                                                                                                                  ],
+                                                                                                                  "type": "group"
+                                                                                                                 }
+                                                                                                                ],
+                                                                                                                "type": "group"
+                                                                                                               }
+                                                                                                              ],
+                                                                                                              "type": "group"
+                                                                                                             }
+                                                                                                            ],
+                                                                                                            "type": "group"
+                                                                                                           }
+                                                                                                          ],
+                                                                                                          "type": "group"
+                                                                                                         }
+                                                                                                        ],
+                                                                                                        "type": "group"
+                                                                                                       }
+                                                                                                      ],
+                                                                                                      "type": "group"
+                                                                                                     }
+                                                                                                    ],
+                                                                                                    "type": "group"
+                                                                                                   }
+                                                                                                  ],
+                                                                                                  "type": "group"
+                                                                                                 }
+                                                                                                ],
+                                                                                                "type": "group"
+                                                                                               }
+                                                                                              ],
+                                                                                              "type": "group"
+                                                                                             }
+                                                                                            ],
+                                                                                            "type": "group"
+                                                                                           }
+                                                                                          ],
+                                                                                          "type": "group"
+                                                                                         }
+                                                                                        ],
+                                                                                        "type": "group"
+                                                                                       }
+                                                                                      ],
+                                                                                      "type": "group"
+                                                                                     }
+                                                                                    ],
+                                                                                    "type": "group"
+                                                                                   }
+                                                                                  ],
+                                                                                  "type": "group"
+                                                                                 }
+                                                                                ],
+                                                                                "type": "group"
+                                                                               }
+                                                                              ],
+                                                                              "type": "group"
+                                                                             }
+                                                                            ],
+                                                                            "type": "group"
+                                                                           }
+                                                                          ],
+                                                                          "type": "group"
+                                                                         }
+                                                                        ],
+                                                                        "type": "group"
+                                                                       }
+                                                                      ],
+                                                                      "type": "group"
+                                                                     }
+                                                                    ],
+                                                                    "type": "group"
+                                                                   }
+                                                                  ],
+                                                                  "type": "group"
+                                                                 }
+                                                                ],
+                                                                "type": "group"
+                                                               }
+                                                              ],
+                                                              "type": "group"
+                                                             }
+                                                            ],
+                                                            "type": "group"
+                                                           }
+                                                          ],
+                                                          "type": "group"
+                                                         }
+                                                        ],
+                                                        "type": "group"
+                                                       }
+                                                      ],
+                                                      "type": "group"
+                                                     }
+                                                    ],
+                                                    "type": "group"
+                                                   }
+                                                  ],
+                                                  "type": "group"
+                                                 }
+                                                ],
+                                                "type": "group"
+                                               }
+                                              ],
+                                              "type": "group"
+                                             }
+                                            ],
+                                            "type": "group"
+                                           }
+                                          ],
+                                          "type": "group"
+                                         }
+                                        ],
+                                        "type": "group"
+                                       }
+                                      ],
+                                      "type": "group"
+                                     }
+                                    ],
+                                    "type": "group"
+                                   }
+                                  ],
+                                  "type": "group"
+                                 }
+                                ],
+                                "type": "group"
+                               }
+                              ],
+                              "type": "group"
+                             }
+                            ],
+                            "type": "group"
+                           }
+                          ],
+                          "type": "group"
+                         }
+                        ],
+                        "type": "group"
+                       }
+                      ],
+                      "type": "group"
+                     }
+                    ],
+                    "type": "group"
+                   }
+                  ],
+                  "type": "group"
+                 }
+                ],
+                "type": "group"
+               }
+              ],
+              "type": "group"
+             }
+            ],
+            "type": "group"
+           }
+          ],
+          "type": "group"
+         }
+        ],
+        "type": "group"
+       }
+      ],
+      "type": "group"
+     }
+    ]
+   },
+   "note": "elements 65 levels deep",
+   "params": {
+    "max_size": 20,
+    "overlap": 0
+   },
+   "problem": "too_deep",
+   "source": "reference"
+  },
+  {
+   "chunks": [],
+   "document": {
+    "elements": []
+   },
+   "note": "empty document",
+   "params": {
+    "max_size": 20,
+    "overlap": 0
+   },
+   "source": "reference"
+  },
+  {
+   "chunks": [],
+   "document": {
+    "elements": [
+     {
+      "level": 1,
+      "text": "第一章 总则",
+      "type": "heading"
+     },
+     {
+      "text": "为了规范管理，制定本办法。本办法适用于全体员工。",
+      "type": "paragraph"
+     },
+     {
+      "level": 1,
+      "text": "第二章 附则",
+      "type": "heading"
+     },
+     {
+      "text": "本办法自发布之日起施行。",
+      "type": "paragraph"
+     }
+    ]
+   },
+   "note": "overlap not below max_size",
+   "params": {
+    "max_size": 5,
+    "overlap": 6
+   },
+   "problem": "overlap_too_large",
+   "source": "reference"
+  }
+ ],
+ "operation": "chunkDocument"
+}

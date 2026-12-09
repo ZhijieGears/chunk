@@ -1,0 +1,244 @@
+{
+ "reference": {
+  "name": "unstructured",
+  "version": "0.27.39",
+  "runtime": "Python 3.14",
+  "settings": "chunk_by_title(max_characters=max_size, new_after_n_chars=max_size, combine_text_under_n_chars=0, overlap=overlap) over the elements flattened: title and heading as Title, list_item as ListItem, table as Table (rows joined by newline, cells by ' | '), other text as NarrativeText; texts only, it gives no offsets"
+ },
+ "cases": "chunk-document.json",
+ "entries": [
+  {
+   "note": "report fits whole",
+   "chunks": [
+    {
+     "text": "Annual report\n\nThis report covers the year."
+    },
+    {
+     "text": "Sales\n\nSales rose by ten percent. Exports grew faster than the home market."
+    },
+    {
+     "text": "Quarter | Revenue\nQ1 | 10\nQ2 | 20\nQ3 | 30\n(restated)"
+    },
+    {
+     "text": "Regions\n\nNorth: steady.\n\nSouth: growing."
+    },
+    {
+     "text": "Costs\n\nCosts fell."
+    }
+   ],
+   "differs": "chunk_by_title starts a chunk at every Title and puts a Table in a chunk of its own; this Gear keeps a document that fits whole as one chunk"
+  },
+  {
+   "note": "report by sections",
+   "chunks": [
+    {
+     "text": "Annual report\n\nThis report covers the year."
+    },
+    {
+     "text": "Sales\n\nSales rose by ten percent. Exports grew faster than the home market."
+    },
+    {
+     "text": "Quarter | Revenue\nQ1 | 10\nQ2 | 20\nQ3 | 30\n(restated)"
+    },
+    {
+     "text": "Regions\n\nNorth: steady.\n\nSouth: growing."
+    },
+    {
+     "text": "Costs\n\nCosts fell."
+    }
+   ],
+   "differs": "chunk_by_title puts a Table in a chunk of its own and makes every heading level a section break; this Gear joins a section's table and subsections while they fit"
+  },
+  {
+   "note": "report small chunks cut tables at rows and cells",
+   "chunks": [
+    {
+     "text": "Annual report"
+    },
+    {
+     "text": "This report covers the year."
+    },
+    {
+     "text": "Sales"
+    },
+    {
+     "text": "Sales rose by ten percent."
+    },
+    {
+     "text": "Exports grew faster than the"
+    },
+    {
+     "text": "home market."
+    },
+    {
+     "text": "Quarter | Revenue\nQ1 | 10"
+    },
+    {
+     "text": "Q2 | 20\nQ3 | 30\n(restated)"
+    },
+    {
+     "text": "Regions\n\nNorth: steady."
+    },
+    {
+     "text": "South: growing."
+    },
+    {
+     "text": "Costs\n\nCosts fell."
+    }
+   ],
+   "differs": "chunk_by_title keeps a lone Title as a chunk and cuts text at its own separators (no UAX #29 sentences); this Gear leaves lone headings out"
+  },
+  {
+   "note": "report with overlap",
+   "chunks": [
+    {
+     "text": "Annual report\n\nThis report covers the year."
+    },
+    {
+     "text": "Sales\n\nSales rose by ten percent. Exports grew faster than the home market."
+    },
+    {
+     "text": "Quarter | Revenue\nQ1 | 10\nQ2 | 20\nQ3 | 30\n(restated)"
+    },
+    {
+     "text": "Regions\n\nNorth: steady.\n\nSouth: growing."
+    },
+    {
+     "text": "Costs\n\nCosts fell."
+    }
+   ],
+   "differs": "chunk_by_title applies overlap only between the parts of one oversized element (overlap_all off); this Gear overlaps consecutive chunks of a section"
+  },
+  {
+   "note": "report keeps page headers and footers when skip is empty",
+   "chunks": [
+    {
+     "text": "ACME Corp — confidential"
+    },
+    {
+     "text": "Annual report\n\nThis report covers the year."
+    },
+    {
+     "text": "Sales\n\nSales rose by ten percent. Exports grew faster than the home market."
+    },
+    {
+     "text": "Quarter | Revenue\nQ1 | 10\nQ2 | 20\nQ3 | 30\n(restated)"
+    },
+    {
+     "text": "Regions\n\nNorth: steady.\n\nSouth: growing."
+    },
+    {
+     "text": "Costs\n\nCosts fell.\n\nPage 3"
+    }
+   ],
+   "differs": "same as report by sections"
+  },
+  {
+   "note": "report skips tables and list items",
+   "chunks": [
+    {
+     "text": "ACME Corp — confidential"
+    },
+    {
+     "text": "Annual report\n\nThis report covers the year."
+    },
+    {
+     "text": "Sales\n\nSales rose by ten percent. Exports grew faster than the home market."
+    },
+    {
+     "text": "Regions"
+    },
+    {
+     "text": "Costs\n\nCosts fell.\n\nPage 3"
+    }
+   ],
+   "differs": "chunk_by_title treats the level-2 heading as a section break; this Gear keeps the Regions subsection inside Sales"
+  },
+  {
+   "note": "slides as groups with their pages",
+   "chunks": [
+    {
+     "text": "Roadmap\n\nShip the first version."
+    },
+    {
+     "text": "Measure, then improve."
+    },
+    {
+     "text": "Risks\n\nLate data. Few testers."
+    }
+   ]
+  },
+  {
+   "note": "Chinese regulation by chapters",
+   "chunks": [
+    {
+     "text": "第一章 总则"
+    },
+    {
+     "text": "为了规范管理，制定本办法。本办法适用于全体员工。"
+    },
+    {
+     "text": "第二章 附则\n\n本办法自发布之日起施行。"
+    }
+   ],
+   "differs": "chunk_by_title keeps a Title that does not fit with its section as a chunk of its own"
+  },
+  {
+   "note": "Chinese regulation with overlap",
+   "chunks": [
+    {
+     "text": "第一章 总则"
+    },
+    {
+     "text": "为了规范管理，制定本办法。本办法适用于全"
+    },
+    {
+     "text": "。本办法适用于全体员工。"
+    },
+    {
+     "text": "第二章 附则\n\n本办法自发布之日起施行。"
+    }
+   ],
+   "differs": "chunk_by_title cuts an oversized element at max_characters without sentence or word boundaries for Chinese and counts the overlap differently"
+  },
+  {
+   "note": "unknown types read as text or groups; a heading without level is level 1",
+   "chunks": [
+    {
+     "text": "A margin note."
+    },
+    {
+     "text": "Inside an unknown container."
+    },
+    {
+     "text": "No level given\n\nUnder it."
+    }
+   ]
+  },
+  {
+   "note": "elements 64 levels deep",
+   "chunks": [
+    {
+     "text": "bottom"
+    }
+   ]
+  },
+  {
+   "note": "elements 65 levels deep",
+   "chunks": [
+    {
+     "text": "bottom"
+    }
+   ],
+   "differs": "the flattening in the reference run has no depth limit; this Gear answers too_deep"
+  },
+  {
+   "note": "empty document",
+   "chunks": []
+  },
+  {
+   "note": "overlap not below max_size",
+   "skip": "the reference run gives overlap not below max_size no chunks; this Gear answers overlap_too_large"
+  }
+ ]
+}

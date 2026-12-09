@@ -4,8 +4,20 @@ package gen
 
 import (
 	"context"
+	"io"
 	"net/url"
 	"strings"
+	"time"
+
+	"github.com/go-faster/errors"
+	ht "github.com/ogen-go/ogen/http"
+	"github.com/ogen-go/ogen/otelogen"
+	"github.com/ogen-go/ogen/uri"
+	"go.opentelemetry.io/otel/attribute"
+	"go.opentelemetry.io/otel/codes"
+	"go.opentelemetry.io/otel/metric"
+	semconv "go.opentelemetry.io/otel/semconv/v1.39.0"
+	"go.opentelemetry.io/otel/trace"
 )
 
 func trimTrailingSlashes(u *url.URL) {
@@ -15,6 +27,38 @@ func trimTrailingSlashes(u *url.URL) {
 
 // Invoker invokes operations described by OpenAPI v3 specification.
 type Invoker interface {
+	// ChunkDocument invokes chunkDocument operation.
+	//
+	// A document is its elements in reading order, as a reader of the source format gives them. Sections
+	// are made of the title and heading elements of the same list of elements: a heading starts a section
+	// that runs to the next heading of the same or a higher level (title is level 0, above every heading).
+	// An element with children (table, row, cell, figure, group, or any element given children) is cut at
+	// its children when it does not fit; an element without children is cut like a plain text.
+	//
+	// A chunk's text joins its elements' text: blocks by a blank line ("\n\n"), a table's rows by "\n", a
+	// row's cells by " | ", the blocks inside a cell by "\n". These separators are counted in the size but
+	// belong to no element. Each part of the chunk's text that comes from an element is a span: the
+	// element (its id, or the JSON Pointer of the element in the request when it has none), the code point
+	// offsets in the element's text, and the page and box of the element or, when it has none, of the
+	// nearest element containing it.
+	//
+	// Elements whose type is in skip (by default the page headers and footers) are left out with their
+	// children.
+	//
+	// POST /document/chunk
+	ChunkDocument(ctx context.Context, request *ChunkDocumentRequest) (*ChunkDocumentOK, error)
+	// ChunkText invokes chunkText operation.
+	//
+	// Text: plain text, cut at paragraphs, lines, sentences, words and grapheme clusters. markdown: a
+	// CommonMark 0.31.2 document (no extensions, so a GFM table is a paragraph whose lines are its rows),
+	// first cut at its sections (ATX and setext headings of the document, not those inside block quotes or
+	// list items) and at its top-level blocks, list items and the blocks inside block quotes and list
+	// items, then like text. A Markdown chunk's text is the stretch of the source it covers, markup
+	// included, and its headings are the text of the headings of the sections that contain it, as written
+	// in the source without the heading markers.
+	//
+	// POST /text/chunk
+	ChunkText(ctx context.Context, request *ChunkTextRequest) (*ChunkTextOK, error)
 }
 
 // Client implements OAS client.
@@ -54,4 +98,190 @@ func (c *Client) requestURL(ctx context.Context) *url.URL {
 		return c.serverURL
 	}
 	return u
+}
+
+// ChunkDocument invokes chunkDocument operation.
+//
+// A document is its elements in reading order, as a reader of the source format gives them. Sections
+// are made of the title and heading elements of the same list of elements: a heading starts a section
+// that runs to the next heading of the same or a higher level (title is level 0, above every heading).
+// An element with children (table, row, cell, figure, group, or any element given children) is cut at
+// its children when it does not fit; an element without children is cut like a plain text.
+//
+// A chunk's text joins its elements' text: blocks by a blank line ("\n\n"), a table's rows by "\n", a
+// row's cells by " | ", the blocks inside a cell by "\n". These separators are counted in the size but
+// belong to no element. Each part of the chunk's text that comes from an element is a span: the
+// element (its id, or the JSON Pointer of the element in the request when it has none), the code point
+// offsets in the element's text, and the page and box of the element or, when it has none, of the
+// nearest element containing it.
+//
+// Elements whose type is in skip (by default the page headers and footers) are left out with their
+// children.
+//
+// POST /document/chunk
+func (c *Client) ChunkDocument(ctx context.Context, request *ChunkDocumentRequest) (*ChunkDocumentOK, error) {
+	res, err := c.sendChunkDocument(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendChunkDocument(ctx context.Context, request *ChunkDocumentRequest) (res *ChunkDocumentOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("chunkDocument"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/document/chunk"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ChunkDocumentOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/document/chunk"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeChunkDocumentRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeChunkDocumentResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// ChunkText invokes chunkText operation.
+//
+// Text: plain text, cut at paragraphs, lines, sentences, words and grapheme clusters. markdown: a
+// CommonMark 0.31.2 document (no extensions, so a GFM table is a paragraph whose lines are its rows),
+// first cut at its sections (ATX and setext headings of the document, not those inside block quotes or
+// list items) and at its top-level blocks, list items and the blocks inside block quotes and list
+// items, then like text. A Markdown chunk's text is the stretch of the source it covers, markup
+// included, and its headings are the text of the headings of the sections that contain it, as written
+// in the source without the heading markers.
+//
+// POST /text/chunk
+func (c *Client) ChunkText(ctx context.Context, request *ChunkTextRequest) (*ChunkTextOK, error) {
+	res, err := c.sendChunkText(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendChunkText(ctx context.Context, request *ChunkTextRequest) (res *ChunkTextOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("chunkText"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/text/chunk"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ChunkTextOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/text/chunk"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeChunkTextRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeChunkTextResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
 }

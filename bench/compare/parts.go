@@ -6,6 +6,7 @@ import (
 
 	"github.com/ZhijieGears/devkit/go/bench"
 
+	"github.com/ZhijieGears/chunk/bench/adapt/own"
 	"github.com/ZhijieGears/chunk/bench/cases"
 	"github.com/ZhijieGears/chunk/internal/casejson"
 )
@@ -33,7 +34,11 @@ type Part struct {
 	Check      func(got any, k map[string]any) bool
 }
 
-var Parts []Part
+var Parts = []Part{
+	{Name: "纯文本分块", Input: []string{"text"}, Candidates: []Candidate{{Name: Own, Prepare: own.PrepareText, Run: own.Text}}},
+	{Name: "Markdown 分块", Input: []string{"text"}, Candidates: []Candidate{{Name: Own, Prepare: own.PrepareText, Run: own.Text}}},
+	{Name: "文档结构分块", Input: []string{"document"}, Candidates: []Candidate{{Name: Own, Prepare: own.PrepareDocument, Run: own.Document}}},
+}
 
 func Find(names []string) ([]Part, error) {
 	if len(names) == 0 {

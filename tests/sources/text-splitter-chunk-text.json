@@ -1,0 +1,973 @@
+{
+ "reference": {
+  "name": "text-splitter",
+  "version": "0.33.6",
+  "runtime": "Rust 1.99.1",
+  "settings": "ChunkConfig::new(max_size).with_overlap(overlap) with the Characters sizer and trim on; TextSplitter for text, MarkdownSplitter for markdown; chunk_char_indices"
+ },
+ "cases": "chunk-text.json",
+ "entries": [
+  {
+   "note": "fits whole",
+   "chunks": [
+    {
+     "end": 138,
+     "start": 0,
+     "text": "Retrieval cuts long texts into chunks. Each chunk keeps where it came from. A sentence is never split when it fits. Short ones are joined."
+    }
+   ]
+  },
+  {
+   "note": "defaults: format text, no overlap",
+   "chunks": [
+    {
+     "end": 38,
+     "start": 0,
+     "text": "Retrieval cuts long texts into chunks."
+    },
+    {
+     "end": 75,
+     "start": 39,
+     "text": "Each chunk keeps where it came from."
+    },
+    {
+     "end": 115,
+     "start": 76,
+     "text": "A sentence is never split when it fits."
+    },
+    {
+     "end": 138,
+     "start": 116,
+     "text": "Short ones are joined."
+    }
+   ]
+  },
+  {
+   "note": "sentences joined greedily",
+   "chunks": [
+    {
+     "end": 38,
+     "start": 0,
+     "text": "Retrieval cuts long texts into chunks."
+    },
+    {
+     "end": 75,
+     "start": 39,
+     "text": "Each chunk keeps where it came from."
+    },
+    {
+     "end": 115,
+     "start": 76,
+     "text": "A sentence is never split when it fits."
+    },
+    {
+     "end": 138,
+     "start": 116,
+     "text": "Short ones are joined."
+    }
+   ]
+  },
+  {
+   "note": "one sentence per chunk",
+   "chunks": [
+    {
+     "end": 38,
+     "start": 0,
+     "text": "Retrieval cuts long texts into chunks."
+    },
+    {
+     "end": 75,
+     "start": 39,
+     "text": "Each chunk keeps where it came from."
+    },
+    {
+     "end": 115,
+     "start": 76,
+     "text": "A sentence is never split when it fits."
+    },
+    {
+     "end": 138,
+     "start": 116,
+     "text": "Short ones are joined."
+    }
+   ]
+  },
+  {
+   "note": "a sentence too long is cut at words",
+   "chunks": [
+    {
+     "end": 19,
+     "start": 0,
+     "text": "Retrieval cuts long"
+    },
+    {
+     "end": 38,
+     "start": 20,
+     "text": "texts into chunks."
+    },
+    {
+     "end": 55,
+     "start": 39,
+     "text": "Each chunk keeps"
+    },
+    {
+     "end": 75,
+     "start": 56,
+     "text": "where it came from."
+    },
+    {
+     "end": 95,
+     "start": 76,
+     "text": "A sentence is never"
+    },
+    {
+     "end": 115,
+     "start": 96,
+     "text": "split when it fits."
+    },
+    {
+     "end": 130,
+     "start": 116,
+     "text": "Short ones are"
+    },
+    {
+     "end": 138,
+     "start": 131,
+     "text": "joined."
+    }
+   ]
+  },
+  {
+   "note": "punctuation stays with its word; opening punctuation with the next",
+   "chunks": [
+    {
+     "end": 9,
+     "start": 0,
+     "text": "Words (in"
+    },
+    {
+     "end": 22,
+     "start": 10,
+     "text": "brackets), «"
+    },
+    {
+     "end": 33,
+     "start": 22,
+     "text": "quoted» and"
+    },
+    {
+     "end": 46,
+     "start": 34,
+     "text": "“curly” ones"
+    },
+    {
+     "end": 53,
+     "start": 46,
+     "text": "; done!"
+    }
+   ],
+   "differs": "text-splitter keeps UAX #29 words as they are, so opening punctuation can end a chunk and punctuation can start one; this Gear joins punctuation to its word"
+  },
+  {
+   "note": "words too long are cut at grapheme clusters",
+   "chunks": [
+    {
+     "end": 4,
+     "start": 0,
+     "text": "Inte"
+    },
+    {
+     "end": 8,
+     "start": 4,
+     "text": "rnat"
+    },
+    {
+     "end": 12,
+     "start": 8,
+     "text": "iona"
+    },
+    {
+     "end": 16,
+     "start": 12,
+     "text": "lisa"
+    },
+    {
+     "end": 20,
+     "start": 16,
+     "text": "tion"
+    },
+    {
+     "end": 25,
+     "start": 21,
+     "text": "matt"
+    },
+    {
+     "end": 29,
+     "start": 25,
+     "text": "ers."
+    }
+   ]
+  },
+  {
+   "note": "paragraphs are not mixed with parts of a cut paragraph",
+   "chunks": [
+    {
+     "end": 16,
+     "start": 0,
+     "text": "Short paragraph."
+    },
+    {
+     "end": 61,
+     "start": 18,
+     "text": "A much longer paragraph that has to be cut."
+    },
+    {
+     "end": 111,
+     "start": 62,
+     "text": "It has three sentences. This is the third.\n\nTail."
+    }
+   ],
+   "differs": "text-splitter joins the last part of a cut paragraph with the next paragraph when they fit; this Gear never joins part of a cut unit with the units around it"
+  },
+  {
+   "note": "lines before sentences",
+   "chunks": [
+    {
+     "end": 16,
+     "start": 0,
+     "text": "line one is here"
+    },
+    {
+     "end": 33,
+     "start": 17,
+     "text": "line two is here"
+    },
+    {
+     "end": 52,
+     "start": 34,
+     "text": "line three is here"
+    }
+   ]
+  },
+  {
+   "note": "CRLF, U+2028 and U+2029 are line breaks; U+2029 ends a paragraph",
+   "chunks": [
+    {
+     "end": 10,
+     "start": 0,
+     "text": "alpha beta"
+    },
+    {
+     "end": 23,
+     "start": 12,
+     "text": "gamma delta"
+    },
+    {
+     "end": 31,
+     "start": 24,
+     "text": "epsilon"
+    },
+    {
+     "end": 40,
+     "start": 32,
+     "text": "zeta eta"
+    },
+    {
+     "end": 46,
+     "start": 41,
+     "text": "theta"
+    }
+   ]
+  },
+  {
+   "note": "white space-only lines between breaks make a paragraph break",
+   "chunks": [
+    {
+     "end": 10,
+     "start": 0,
+     "text": "first part"
+    },
+    {
+     "end": 26,
+     "start": 15,
+     "text": "second part"
+    },
+    {
+     "end": 31,
+     "start": 27,
+     "text": "here"
+    }
+   ]
+  },
+  {
+   "note": "Chinese sentences end at 。！？",
+   "chunks": [
+    {
+     "end": 7,
+     "start": 0,
+     "text": "今天天气很好。"
+    },
+    {
+     "end": 16,
+     "start": 7,
+     "text": "我们去公园散步吧！"
+    },
+    {
+     "end": 26,
+     "start": 16,
+     "text": "你觉得怎么样？好的。"
+    }
+   ]
+  },
+  {
+   "note": "Chinese without punctuation is cut at single ideographs",
+   "chunks": [
+    {
+     "end": 4,
+     "start": 0,
+     "text": "检索增强"
+    },
+    {
+     "end": 9,
+     "start": 4,
+     "text": "生成需要把"
+    },
+    {
+     "end": 14,
+     "start": 9,
+     "text": "长文切成块"
+    }
+   ],
+   "differs": "text-splitter 0.33.6 finds Chinese words with ICU4X's dictionary; this Gear cuts at UAX #29 word boundaries, each ideograph a word"
+  },
+  {
+   "note": "Japanese mixed scripts",
+   "chunks": [
+    {
+     "end": 10,
+     "start": 0,
+     "text": "東京は日本の首都です"
+    },
+    {
+     "end": 11,
+     "start": 10,
+     "text": "。"
+    },
+    {
+     "end": 21,
+     "start": 11,
+     "text": "カタカナとひらがなが"
+    },
+    {
+     "end": 27,
+     "start": 21,
+     "text": "混ざります。"
+    }
+   ],
+   "differs": "text-splitter finds Japanese words with ICU4X's dictionary; this Gear cuts at UAX #29 word boundaries and keeps 。 with the word before it"
+  },
+  {
+   "note": "Thai has no spaces between words",
+   "chunks": [
+    {
+     "end": 7,
+     "start": 0,
+     "text": "ภาษาไทย"
+    },
+    {
+     "end": 15,
+     "start": 7,
+     "text": "ไม่มีการ"
+    },
+    {
+     "end": 23,
+     "start": 15,
+     "text": "เว้นวรรค"
+    },
+    {
+     "end": 30,
+     "start": 23,
+     "text": "ระหว่าง"
+    },
+    {
+     "end": 32,
+     "start": 30,
+     "text": "คำ"
+    }
+   ],
+   "differs": "text-splitter finds Thai words with ICU4X's dictionary; UAX #29 alone has no Thai word boundaries, so this Gear cuts at grapheme clusters"
+  },
+  {
+   "note": "Hindi danda ends a sentence",
+   "chunks": [
+    {
+     "end": 17,
+     "start": 0,
+     "text": "यह पहला वाक्य है।"
+    },
+    {
+     "end": 36,
+     "start": 18,
+     "text": "यह दूसरा वाक्य है।"
+    }
+   ]
+  },
+  {
+   "note": "Arabic question mark",
+   "chunks": [
+    {
+     "end": 9,
+     "start": 0,
+     "text": "كيف حالك؟"
+    },
+    {
+     "end": 19,
+     "start": 10,
+     "text": "أنا بخير."
+    },
+    {
+     "end": 28,
+     "start": 20,
+     "text": "شكرا لك."
+    }
+   ]
+  },
+  {
+   "note": "a ZWJ emoji sequence is one grapheme cluster",
+   "chunks": [
+    {
+     "end": 2,
+     "start": 0,
+     "text": "ab"
+    },
+    {
+     "end": 5,
+     "start": 2,
+     "text": "👩‍👩"
+    },
+    {
+     "end": 8,
+     "start": 5,
+     "text": "‍👧c"
+    }
+   ],
+   "differs": "text-splitter cuts inside an extended grapheme cluster when the cluster is larger than the room left; this Gear never cuts one"
+  },
+  {
+   "note": "a grapheme cluster larger than max_size is a chunk of its own",
+   "chunks": [
+    {
+     "end": 1,
+     "start": 0,
+     "text": "e"
+    },
+    {
+     "end": 2,
+     "start": 1,
+     "text": "́"
+    },
+    {
+     "end": 3,
+     "start": 2,
+     "text": "x"
+    },
+    {
+     "end": 4,
+     "start": 3,
+     "text": "👨"
+    },
+    {
+     "end": 5,
+     "start": 4,
+     "text": "‍"
+    },
+    {
+     "end": 6,
+     "start": 5,
+     "text": "👩"
+    },
+    {
+     "end": 7,
+     "start": 6,
+     "text": "‍"
+    },
+    {
+     "end": 8,
+     "start": 7,
+     "text": "👧"
+    },
+    {
+     "end": 9,
+     "start": 8,
+     "text": "‍"
+    },
+    {
+     "end": 10,
+     "start": 9,
+     "text": "👦"
+    }
+   ],
+   "differs": "text-splitter cuts a grapheme cluster larger than max_size into code points; this Gear keeps it whole"
+  },
+  {
+   "note": "positions count code points beyond the BMP",
+   "chunks": [
+    {
+     "end": 3,
+     "start": 0,
+     "text": "𝐀𝐁𝐂"
+    },
+    {
+     "end": 7,
+     "start": 4,
+     "text": "𝐃𝐄𝐅"
+    },
+    {
+     "end": 11,
+     "start": 8,
+     "text": "𝐆𝐇𝐈"
+    }
+   ]
+  },
+  {
+   "note": "overlap repeats whole sentences",
+   "chunks": [
+    {
+     "end": 75,
+     "start": 0,
+     "text": "Retrieval cuts long texts into chunks. Each chunk keeps where it came from."
+    },
+    {
+     "end": 115,
+     "start": 39,
+     "text": "Each chunk keeps where it came from. A sentence is never split when it fits."
+    },
+    {
+     "end": 138,
+     "start": 76,
+     "text": "A sentence is never split when it fits. Short ones are joined."
+    }
+   ],
+   "differs": "text-splitter packs each chunk up to max_size including its overlap; this Gear cuts chunks to max_size - overlap first, so the first chunk is smaller"
+  },
+  {
+   "note": "overlap falls back to words when the last sentence is longer",
+   "chunks": [
+    {
+     "end": 30,
+     "start": 0,
+     "text": "Retrieval cuts long texts into"
+    },
+    {
+     "end": 38,
+     "start": 20,
+     "text": "texts into chunks."
+    },
+    {
+     "end": 69,
+     "start": 39,
+     "text": "Each chunk keeps where it came"
+    },
+    {
+     "end": 75,
+     "start": 62,
+     "text": "it came from."
+    },
+    {
+     "end": 106,
+     "start": 76,
+     "text": "A sentence is never split when"
+    },
+    {
+     "end": 115,
+     "start": 96,
+     "text": "split when it fits."
+    },
+    {
+     "end": 138,
+     "start": 116,
+     "text": "Short ones are joined."
+    }
+   ],
+   "differs": "same as overlap repeats whole sentences: text-splitter counts the overlap inside max_size while packing"
+  },
+  {
+   "note": "overlap in Chinese",
+   "chunks": [
+    {
+     "end": 16,
+     "start": 0,
+     "text": "今天天气很好。我们去公园散步吧！"
+    },
+    {
+     "end": 26,
+     "start": 16,
+     "text": "你觉得怎么样？好的。"
+    }
+   ],
+   "differs": "same as overlap repeats whole sentences"
+  },
+  {
+   "note": "overlap not below max_size",
+   "skip": "text-splitter refuses an overlap not below the chunk capacity (ChunkConfig::with_overlap returns an error); this Gear answers overlap_too_large"
+  },
+  {
+   "note": "empty text",
+   "chunks": []
+  },
+  {
+   "note": "white space only",
+   "chunks": []
+  },
+  {
+   "note": "leading and trailing white space are not in chunks",
+   "chunks": [
+    {
+     "end": 16,
+     "start": 4,
+     "text": "Hello there."
+    }
+   ]
+  },
+  {
+   "note": "markdown fits whole",
+   "chunks": [
+    {
+     "end": 288,
+     "start": 0,
+     "text": "# Guide\n\nThis guide explains chunking.\n\n## Install\n\nRun the installer. It takes a minute.\n\n```sh\nmake install\nmake check\n```\n\n## Use\n\n- first item of the list\n- second item, a little longer\n  - nested item\n\n> A quote with two sentences. The second one is here.\n\n### Details\n\nDetails text."
+    }
+   ]
+  },
+  {
+   "note": "markdown sections and blocks",
+   "chunks": [
+    {
+     "end": 38,
+     "start": 0,
+     "text": "# Guide\n\nThis guide explains chunking."
+    },
+    {
+     "end": 89,
+     "start": 40,
+     "text": "## Install\n\nRun the installer. It takes a minute."
+    },
+    {
+     "end": 124,
+     "start": 91,
+     "text": "```sh\nmake install\nmake check\n```"
+    },
+    {
+     "end": 132,
+     "start": 126,
+     "text": "## Use"
+    },
+    {
+     "end": 158,
+     "start": 134,
+     "text": "- first item of the list"
+    },
+    {
+     "end": 205,
+     "start": 159,
+     "text": "- second item, a little longer\n  - nested item"
+    },
+    {
+     "end": 260,
+     "start": 207,
+     "text": "> A quote with two sentences. The second one is here."
+    },
+    {
+     "end": 288,
+     "start": 262,
+     "text": "### Details\n\nDetails text."
+    }
+   ],
+   "differs": "text-splitter does not leave out a lone heading; this Gear gives it in headings instead"
+  },
+  {
+   "note": "markdown small chunks",
+   "chunks": [
+    {
+     "end": 7,
+     "start": 0,
+     "text": "# Guide"
+    },
+    {
+     "end": 28,
+     "start": 9,
+     "text": "This guide explains"
+    },
+    {
+     "end": 38,
+     "start": 29,
+     "text": "chunking."
+    },
+    {
+     "end": 50,
+     "start": 40,
+     "text": "## Install"
+    },
+    {
+     "end": 70,
+     "start": 52,
+     "text": "Run the installer."
+    },
+    {
+     "end": 89,
+     "start": 71,
+     "text": "It takes a minute."
+    },
+    {
+     "end": 96,
+     "start": 91,
+     "text": "```sh"
+    },
+    {
+     "end": 120,
+     "start": 97,
+     "text": "make install\nmake check"
+    },
+    {
+     "end": 124,
+     "start": 121,
+     "text": "```"
+    },
+    {
+     "end": 132,
+     "start": 126,
+     "text": "## Use"
+    },
+    {
+     "end": 158,
+     "start": 134,
+     "text": "- first item of the list"
+    },
+    {
+     "end": 160,
+     "start": 159,
+     "text": "-"
+    },
+    {
+     "end": 182,
+     "start": 161,
+     "text": "second item, a little"
+    },
+    {
+     "end": 205,
+     "start": 183,
+     "text": "longer\n  - nested item"
+    },
+    {
+     "end": 208,
+     "start": 207,
+     "text": ">"
+    },
+    {
+     "end": 225,
+     "start": 209,
+     "text": "A quote with two"
+    },
+    {
+     "end": 236,
+     "start": 226,
+     "text": "sentences."
+    },
+    {
+     "end": 260,
+     "start": 237,
+     "text": "The second one is here."
+    },
+    {
+     "end": 273,
+     "start": 262,
+     "text": "### Details"
+    },
+    {
+     "end": 288,
+     "start": 275,
+     "text": "Details text."
+    }
+   ],
+   "differs": "text-splitter keeps a heading that does not fit with its section as a chunk of its own"
+  },
+  {
+   "note": "markdown with overlap stays within sections",
+   "chunks": [
+    {
+     "end": 38,
+     "start": 0,
+     "text": "# Guide\n\nThis guide explains chunking."
+    },
+    {
+     "end": 89,
+     "start": 40,
+     "text": "## Install\n\nRun the installer. It takes a minute."
+    },
+    {
+     "end": 124,
+     "start": 91,
+     "text": "```sh\nmake install\nmake check\n```"
+    },
+    {
+     "end": 132,
+     "start": 126,
+     "text": "## Use"
+    },
+    {
+     "end": 158,
+     "start": 134,
+     "text": "- first item of the list"
+    },
+    {
+     "end": 205,
+     "start": 159,
+     "text": "- second item, a little longer\n  - nested item"
+    },
+    {
+     "end": 260,
+     "start": 207,
+     "text": "> A quote with two sentences. The second one is here."
+    },
+    {
+     "end": 288,
+     "start": 262,
+     "text": "### Details\n\nDetails text."
+    }
+   ],
+   "differs": "text-splitter overlaps across sections and counts the overlap inside max_size while packing; this Gear overlaps only within one section"
+  },
+  {
+   "note": "markdown setext headings",
+   "chunks": [
+    {
+     "end": 30,
+     "start": 0,
+     "text": "Top\n===\n\nIntro paragraph text."
+    },
+    {
+     "end": 39,
+     "start": 32,
+     "text": "Sub\n---"
+    },
+    {
+     "end": 69,
+     "start": 41,
+     "text": "Sub text that is longer than"
+    },
+    {
+     "end": 75,
+     "start": 70,
+     "text": "this."
+    }
+   ],
+   "differs": "text-splitter keeps the lone setext heading as a chunk"
+  },
+  {
+   "note": "markdown heading inside a list item is not a section",
+   "chunks": [
+    {
+     "end": 1,
+     "start": 0,
+     "text": "-"
+    },
+    {
+     "end": 10,
+     "start": 2,
+     "text": "# inside"
+    },
+    {
+     "end": 27,
+     "start": 13,
+     "text": "more text here"
+    },
+    {
+     "end": 40,
+     "start": 28,
+     "text": "- other item"
+    }
+   ],
+   "differs": "text-splitter cuts between a list marker and its content (pulldown-cmark events); this Gear keeps the marker with the item's first block"
+  },
+  {
+   "note": "markdown table is a paragraph cut at its rows",
+   "chunks": [
+    {
+     "end": 29,
+     "start": 0,
+     "text": "| a | b |\n|---|---|\n| 1 | 2 |"
+    },
+    {
+     "end": 49,
+     "start": 30,
+     "text": "| 3 | 4 |\n| 5 | 6 |"
+    }
+   ]
+  },
+  {
+   "note": "markdown text before the first heading",
+   "chunks": [
+    {
+     "end": 18,
+     "start": 0,
+     "text": "Preface text here."
+    },
+    {
+     "end": 39,
+     "start": 20,
+     "text": "# One\n\nBody of one."
+    },
+    {
+     "end": 70,
+     "start": 41,
+     "text": "# Two\n\nBody of two is longer."
+    }
+   ]
+  },
+  {
+   "note": "markdown a lone heading of a section that does not fit is left out",
+   "chunks": [
+    {
+     "end": 9,
+     "start": 0,
+     "text": "# Heading"
+    },
+    {
+     "end": 29,
+     "start": 11,
+     "text": "A paragraph longer"
+    },
+    {
+     "end": 41,
+     "start": 30,
+     "text": "than twenty"
+    },
+    {
+     "end": 53,
+     "start": 42,
+     "text": "characters."
+    }
+   ],
+   "differs": "text-splitter keeps the lone heading as a chunk"
+  },
+  {
+   "note": "markdown deeper levels close at a higher heading",
+   "chunks": [
+    {
+     "end": 19,
+     "start": 0,
+     "text": "# A\n\n## A1\n\ntext a1"
+    },
+    {
+     "end": 32,
+     "start": 21,
+     "text": "# B\n\ntext b"
+    }
+   ]
+  },
+  {
+   "note": "markdown empty",
+   "chunks": []
+  }
+ ]
+}

@@ -5,4 +5,7 @@ package gen
 // OperationName is the ogen operation name
 type OperationName = string
 
-const ()
+const (
+	ChunkDocumentOperation OperationName = "ChunkDocument"
+	ChunkTextOperation     OperationName = "ChunkText"
+)

@@ -69,7 +69,10 @@ func paths(t *testing.T) map[string]string {
 var batch = map[string]struct {
 	field string
 	item  []string
-}{}
+}{
+	"chunkText":     {"texts", []string{"text"}},
+	"chunkDocument": {"documents", []string{"document"}},
+}
 
 func item(c map[string]any, keys []string) any {
 	if len(keys) == 1 && !strings.Contains(keys[0], ":") {

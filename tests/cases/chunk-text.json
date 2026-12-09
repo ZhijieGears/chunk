@@ -1,0 +1,2237 @@
+{
+ "cases": [
+  {
+   "chunks": [
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 138,
+     "spans": [
+      {
+       "end": 138,
+       "start": 0
+      }
+     ],
+     "text": "Retrieval cuts long texts into chunks. Each chunk keeps where it came from. A sentence is never split when it fits. Short ones are joined."
+    }
+   ],
+   "note": "fits whole",
+   "params": {
+    "format": "text",
+    "max_size": 1000,
+    "overlap": 0
+   },
+   "source": "reference",
+   "text": "Retrieval cuts long texts into chunks. Each chunk keeps where it came from. A sentence is never split when it fits. Short ones are joined."
+  },
+  {
+   "chunks": [
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 38,
+     "spans": [
+      {
+       "end": 38,
+       "start": 0
+      }
+     ],
+     "text": "Retrieval cuts long texts into chunks."
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 36,
+     "spans": [
+      {
+       "end": 75,
+       "start": 39
+      }
+     ],
+     "text": "Each chunk keeps where it came from."
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 39,
+     "spans": [
+      {
+       "end": 115,
+       "start": 76
+      }
+     ],
+     "text": "A sentence is never split when it fits."
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 22,
+     "spans": [
+      {
+       "end": 138,
+       "start": 116
+      }
+     ],
+     "text": "Short ones are joined."
+    }
+   ],
+   "note": "defaults: format text, no overlap",
+   "params": {
+    "max_size": 60
+   },
+   "source": "reference",
+   "text": "Retrieval cuts long texts into chunks. Each chunk keeps where it came from. A sentence is never split when it fits. Short ones are joined."
+  },
+  {
+   "chunks": [
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 38,
+     "spans": [
+      {
+       "end": 38,
+       "start": 0
+      }
+     ],
+     "text": "Retrieval cuts long texts into chunks."
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 36,
+     "spans": [
+      {
+       "end": 75,
+       "start": 39
+      }
+     ],
+     "text": "Each chunk keeps where it came from."
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 39,
+     "spans": [
+      {
+       "end": 115,
+       "start": 76
+      }
+     ],
+     "text": "A sentence is never split when it fits."
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 22,
+     "spans": [
+      {
+       "end": 138,
+       "start": 116
+      }
+     ],
+     "text": "Short ones are joined."
+    }
+   ],
+   "note": "sentences joined greedily",
+   "params": {
+    "format": "text",
+    "max_size": 60,
+    "overlap": 0
+   },
+   "source": "reference",
+   "text": "Retrieval cuts long texts into chunks. Each chunk keeps where it came from. A sentence is never split when it fits. Short ones are joined."
+  },
+  {
+   "chunks": [
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 38,
+     "spans": [
+      {
+       "end": 38,
+       "start": 0
+      }
+     ],
+     "text": "Retrieval cuts long texts into chunks."
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 36,
+     "spans": [
+      {
+       "end": 75,
+       "start": 39
+      }
+     ],
+     "text": "Each chunk keeps where it came from."
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 39,
+     "spans": [
+      {
+       "end": 115,
+       "start": 76
+      }
+     ],
+     "text": "A sentence is never split when it fits."
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 22,
+     "spans": [
+      {
+       "end": 138,
+       "start": 116
+      }
+     ],
+     "text": "Short ones are joined."
+    }
+   ],
+   "note": "one sentence per chunk",
+   "params": {
+    "format": "text",
+    "max_size": 40,
+    "overlap": 0
+   },
+   "source": "reference",
+   "text": "Retrieval cuts long texts into chunks. Each chunk keeps where it came from. A sentence is never split when it fits. Short ones are joined."
+  },
+  {
+   "chunks": [
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 19,
+     "spans": [
+      {
+       "end": 19,
+       "start": 0
+      }
+     ],
+     "text": "Retrieval cuts long"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 18,
+     "spans": [
+      {
+       "end": 38,
+       "start": 20
+      }
+     ],
+     "text": "texts into chunks."
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 16,
+     "spans": [
+      {
+       "end": 55,
+       "start": 39
+      }
+     ],
+     "text": "Each chunk keeps"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 19,
+     "spans": [
+      {
+       "end": 75,
+       "start": 56
+      }
+     ],
+     "text": "where it came from."
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 19,
+     "spans": [
+      {
+       "end": 95,
+       "start": 76
+      }
+     ],
+     "text": "A sentence is never"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 19,
+     "spans": [
+      {
+       "end": 115,
+       "start": 96
+      }
+     ],
+     "text": "split when it fits."
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 14,
+     "spans": [
+      {
+       "end": 130,
+       "start": 116
+      }
+     ],
+     "text": "Short ones are"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 7,
+     "spans": [
+      {
+       "end": 138,
+       "start": 131
+      }
+     ],
+     "text": "joined."
+    }
+   ],
+   "note": "a sentence too long is cut at words",
+   "params": {
+    "format": "text",
+    "max_size": 20,
+    "overlap": 0
+   },
+   "source": "reference",
+   "text": "Retrieval cuts long texts into chunks. Each chunk keeps where it came from. A sentence is never split when it fits. Short ones are joined."
+  },
+  {
+   "chunks": [
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 9,
+     "spans": [
+      {
+       "end": 9,
+       "start": 0
+      }
+     ],
+     "text": "Words (in"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 10,
+     "spans": [
+      {
+       "end": 20,
+       "start": 10
+      }
+     ],
+     "text": "brackets),"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 12,
+     "spans": [
+      {
+       "end": 33,
+       "start": 21
+      }
+     ],
+     "text": "«quoted» and"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 7,
+     "spans": [
+      {
+       "end": 41,
+       "start": 34
+      }
+     ],
+     "text": "“curly”"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 11,
+     "spans": [
+      {
+       "end": 53,
+       "start": 42
+      }
+     ],
+     "text": "ones; done!"
+    }
+   ],
+   "note": "punctuation stays with its word; opening punctuation with the next",
+   "params": {
+    "format": "text",
+    "max_size": 12,
+    "overlap": 0
+   },
+   "source": "reference",
+   "text": "Words (in brackets), «quoted» and “curly” ones; done!"
+  },
+  {
+   "chunks": [
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 4,
+     "spans": [
+      {
+       "end": 4,
+       "start": 0
+      }
+     ],
+     "text": "Inte"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 4,
+     "spans": [
+      {
+       "end": 8,
+       "start": 4
+      }
+     ],
+     "text": "rnat"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 4,
+     "spans": [
+      {
+       "end": 12,
+       "start": 8
+      }
+     ],
+     "text": "iona"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 4,
+     "spans": [
+      {
+       "end": 16,
+       "start": 12
+      }
+     ],
+     "text": "lisa"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 4,
+     "spans": [
+      {
+       "end": 20,
+       "start": 16
+      }
+     ],
+     "text": "tion"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 4,
+     "spans": [
+      {
+       "end": 25,
+       "start": 21
+      }
+     ],
+     "text": "matt"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 4,
+     "spans": [
+      {
+       "end": 29,
+       "start": 25
+      }
+     ],
+     "text": "ers."
+    }
+   ],
+   "note": "words too long are cut at grapheme clusters",
+   "params": {
+    "format": "text",
+    "max_size": 4,
+    "overlap": 0
+   },
+   "source": "reference",
+   "text": "Internationalisation matters."
+  },
+  {
+   "chunks": [
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 16,
+     "spans": [
+      {
+       "end": 16,
+       "start": 0
+      }
+     ],
+     "text": "Short paragraph."
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 43,
+     "spans": [
+      {
+       "end": 61,
+       "start": 18
+      }
+     ],
+     "text": "A much longer paragraph that has to be cut."
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 42,
+     "spans": [
+      {
+       "end": 104,
+       "start": 62
+      }
+     ],
+     "text": "It has three sentences. This is the third."
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 5,
+     "spans": [
+      {
+       "end": 111,
+       "start": 106
+      }
+     ],
+     "text": "Tail."
+    }
+   ],
+   "note": "paragraphs are not mixed with parts of a cut paragraph",
+   "params": {
+    "format": "text",
+    "max_size": 50,
+    "overlap": 0
+   },
+   "source": "reference",
+   "text": "Short paragraph.\n\nA much longer paragraph that has to be cut. It has three sentences. This is the third.\n\nTail."
+  },
+  {
+   "chunks": [
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 16,
+     "spans": [
+      {
+       "end": 16,
+       "start": 0
+      }
+     ],
+     "text": "line one is here"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 16,
+     "spans": [
+      {
+       "end": 33,
+       "start": 17
+      }
+     ],
+     "text": "line two is here"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 18,
+     "spans": [
+      {
+       "end": 52,
+       "start": 34
+      }
+     ],
+     "text": "line three is here"
+    }
+   ],
+   "note": "lines before sentences",
+   "params": {
+    "format": "text",
+    "max_size": 30,
+    "overlap": 0
+   },
+   "source": "reference",
+   "text": "line one is here\nline two is here\nline three is here"
+  },
+  {
+   "chunks": [
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 10,
+     "spans": [
+      {
+       "end": 10,
+       "start": 0
+      }
+     ],
+     "text": "alpha beta"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 11,
+     "spans": [
+      {
+       "end": 23,
+       "start": 12
+      }
+     ],
+     "text": "gamma delta"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 7,
+     "spans": [
+      {
+       "end": 31,
+       "start": 24
+      }
+     ],
+     "text": "epsilon"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 8,
+     "spans": [
+      {
+       "end": 40,
+       "start": 32
+      }
+     ],
+     "text": "zeta eta"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 5,
+     "spans": [
+      {
+       "end": 46,
+       "start": 41
+      }
+     ],
+     "text": "theta"
+    }
+   ],
+   "note": "CRLF, U+2028 and U+2029 are line breaks; U+2029 ends a paragraph",
+   "params": {
+    "format": "text",
+    "max_size": 12,
+    "overlap": 0
+   },
+   "source": "reference",
+   "text": "alpha beta\r\ngamma delta\u2028epsilon\u2029zeta eta theta"
+  },
+  {
+   "chunks": [
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 10,
+     "spans": [
+      {
+       "end": 10,
+       "start": 0
+      }
+     ],
+     "text": "first part"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 11,
+     "spans": [
+      {
+       "end": 26,
+       "start": 15
+      }
+     ],
+     "text": "second part"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 4,
+     "spans": [
+      {
+       "end": 31,
+       "start": 27
+      }
+     ],
+     "text": "here"
+    }
+   ],
+   "note": "white space-only lines between breaks make a paragraph break",
+   "params": {
+    "format": "text",
+    "max_size": 15,
+    "overlap": 0
+   },
+   "source": "reference",
+   "text": "first part\n  \t\nsecond part here"
+  },
+  {
+   "chunks": [
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 7,
+     "spans": [
+      {
+       "end": 7,
+       "start": 0
+      }
+     ],
+     "text": "今天天气很好。"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 9,
+     "spans": [
+      {
+       "end": 16,
+       "start": 7
+      }
+     ],
+     "text": "我们去公园散步吧！"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 10,
+     "spans": [
+      {
+       "end": 26,
+       "start": 16
+      }
+     ],
+     "text": "你觉得怎么样？好的。"
+    }
+   ],
+   "note": "Chinese sentences end at 。！？",
+   "params": {
+    "format": "text",
+    "max_size": 12,
+    "overlap": 0
+   },
+   "source": "reference",
+   "text": "今天天气很好。我们去公园散步吧！你觉得怎么样？好的。"
+  },
+  {
+   "chunks": [
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 5,
+     "spans": [
+      {
+       "end": 5,
+       "start": 0
+      }
+     ],
+     "text": "检索增强生"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 5,
+     "spans": [
+      {
+       "end": 10,
+       "start": 5
+      }
+     ],
+     "text": "成需要把长"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 4,
+     "spans": [
+      {
+       "end": 14,
+       "start": 10
+      }
+     ],
+     "text": "文切成块"
+    }
+   ],
+   "note": "Chinese without punctuation is cut at single ideographs",
+   "params": {
+    "format": "text",
+    "max_size": 5,
+    "overlap": 0
+   },
+   "source": "reference",
+   "text": "检索增强生成需要把长文切成块"
+  },
+  {
+   "chunks": [
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 9,
+     "spans": [
+      {
+       "end": 9,
+       "start": 0
+      }
+     ],
+     "text": "東京は日本の首都で"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 2,
+     "spans": [
+      {
+       "end": 11,
+       "start": 9
+      }
+     ],
+     "text": "す。"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 10,
+     "spans": [
+      {
+       "end": 21,
+       "start": 11
+      }
+     ],
+     "text": "カタカナとひらがなが"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 6,
+     "spans": [
+      {
+       "end": 27,
+       "start": 21
+      }
+     ],
+     "text": "混ざります。"
+    }
+   ],
+   "note": "Japanese mixed scripts",
+   "params": {
+    "format": "text",
+    "max_size": 10,
+    "overlap": 0
+   },
+   "source": "reference",
+   "text": "東京は日本の首都です。カタカナとひらがなが混ざります。"
+  },
+  {
+   "chunks": [
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 8,
+     "spans": [
+      {
+       "end": 8,
+       "start": 0
+      }
+     ],
+     "text": "ภาษาไทยไ"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 8,
+     "spans": [
+      {
+       "end": 16,
+       "start": 8
+      }
+     ],
+     "text": "ม่มีการเ"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 8,
+     "spans": [
+      {
+       "end": 24,
+       "start": 16
+      }
+     ],
+     "text": "ว้นวรรคร"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 8,
+     "spans": [
+      {
+       "end": 32,
+       "start": 24
+      }
+     ],
+     "text": "ะหว่างคำ"
+    }
+   ],
+   "note": "Thai has no spaces between words",
+   "params": {
+    "format": "text",
+    "max_size": 8,
+    "overlap": 0
+   },
+   "source": "reference",
+   "text": "ภาษาไทยไม่มีการเว้นวรรคระหว่างคำ"
+  },
+  {
+   "chunks": [
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 17,
+     "spans": [
+      {
+       "end": 17,
+       "start": 0
+      }
+     ],
+     "text": "यह पहला वाक्य है।"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 18,
+     "spans": [
+      {
+       "end": 36,
+       "start": 18
+      }
+     ],
+     "text": "यह दूसरा वाक्य है।"
+    }
+   ],
+   "note": "Hindi danda ends a sentence",
+   "params": {
+    "format": "text",
+    "max_size": 20,
+    "overlap": 0
+   },
+   "source": "reference",
+   "text": "यह पहला वाक्य है। यह दूसरा वाक्य है।"
+  },
+  {
+   "chunks": [
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 9,
+     "spans": [
+      {
+       "end": 9,
+       "start": 0
+      }
+     ],
+     "text": "كيف حالك؟"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 9,
+     "spans": [
+      {
+       "end": 19,
+       "start": 10
+      }
+     ],
+     "text": "أنا بخير."
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 8,
+     "spans": [
+      {
+       "end": 28,
+       "start": 20
+      }
+     ],
+     "text": "شكرا لك."
+    }
+   ],
+   "note": "Arabic question mark",
+   "params": {
+    "format": "text",
+    "max_size": 16,
+    "overlap": 0
+   },
+   "source": "reference",
+   "text": "كيف حالك؟ أنا بخير. شكرا لك."
+  },
+  {
+   "chunks": [
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 2,
+     "spans": [
+      {
+       "end": 2,
+       "start": 0
+      }
+     ],
+     "text": "ab"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 5,
+     "spans": [
+      {
+       "end": 7,
+       "start": 2
+      }
+     ],
+     "text": "👩‍👩‍👧"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 1,
+     "spans": [
+      {
+       "end": 8,
+       "start": 7
+      }
+     ],
+     "text": "c"
+    }
+   ],
+   "note": "a ZWJ emoji sequence is one grapheme cluster",
+   "params": {
+    "format": "text",
+    "max_size": 3,
+    "overlap": 0
+   },
+   "source": "reference",
+   "text": "ab👩‍👩‍👧c"
+  },
+  {
+   "chunks": [
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 2,
+     "spans": [
+      {
+       "end": 2,
+       "start": 0
+      }
+     ],
+     "text": "é"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 1,
+     "spans": [
+      {
+       "end": 3,
+       "start": 2
+      }
+     ],
+     "text": "x"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 7,
+     "spans": [
+      {
+       "end": 10,
+       "start": 3
+      }
+     ],
+     "text": "👨‍👩‍👧‍👦"
+    }
+   ],
+   "note": "a grapheme cluster larger than max_size is a chunk of its own",
+   "params": {
+    "format": "text",
+    "max_size": 1,
+    "overlap": 0
+   },
+   "source": "reference",
+   "text": "éx👨‍👩‍👧‍👦"
+  },
+  {
+   "chunks": [
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 3,
+     "spans": [
+      {
+       "end": 3,
+       "start": 0
+      }
+     ],
+     "text": "𝐀𝐁𝐂"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 3,
+     "spans": [
+      {
+       "end": 7,
+       "start": 4
+      }
+     ],
+     "text": "𝐃𝐄𝐅"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 3,
+     "spans": [
+      {
+       "end": 11,
+       "start": 8
+      }
+     ],
+     "text": "𝐆𝐇𝐈"
+    }
+   ],
+   "note": "positions count code points beyond the BMP",
+   "params": {
+    "format": "text",
+    "max_size": 6,
+    "overlap": 0
+   },
+   "source": "reference",
+   "text": "𝐀𝐁𝐂 𝐃𝐄𝐅 𝐆𝐇𝐈"
+  },
+  {
+   "chunks": [
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 38,
+     "spans": [
+      {
+       "end": 38,
+       "start": 0
+      }
+     ],
+     "text": "Retrieval cuts long texts into chunks."
+    },
+    {
+     "headings": [],
+     "overlap": 39,
+     "size": 75,
+     "spans": [
+      {
+       "end": 75,
+       "start": 0
+      }
+     ],
+     "text": "Retrieval cuts long texts into chunks. Each chunk keeps where it came from."
+    },
+    {
+     "headings": [],
+     "overlap": 37,
+     "size": 76,
+     "spans": [
+      {
+       "end": 115,
+       "start": 39
+      }
+     ],
+     "text": "Each chunk keeps where it came from. A sentence is never split when it fits."
+    },
+    {
+     "headings": [],
+     "overlap": 40,
+     "size": 62,
+     "spans": [
+      {
+       "end": 138,
+       "start": 76
+      }
+     ],
+     "text": "A sentence is never split when it fits. Short ones are joined."
+    }
+   ],
+   "note": "overlap repeats whole sentences",
+   "params": {
+    "format": "text",
+    "max_size": 80,
+    "overlap": 40
+   },
+   "source": "reference",
+   "text": "Retrieval cuts long texts into chunks. Each chunk keeps where it came from. A sentence is never split when it fits. Short ones are joined."
+  },
+  {
+   "chunks": [
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 19,
+     "spans": [
+      {
+       "end": 19,
+       "start": 0
+      }
+     ],
+     "text": "Retrieval cuts long"
+    },
+    {
+     "headings": [],
+     "overlap": 10,
+     "size": 28,
+     "spans": [
+      {
+       "end": 38,
+       "start": 10
+      }
+     ],
+     "text": "cuts long texts into chunks."
+    },
+    {
+     "headings": [],
+     "overlap": 8,
+     "size": 24,
+     "spans": [
+      {
+       "end": 55,
+       "start": 31
+      }
+     ],
+     "text": "chunks. Each chunk keeps"
+    },
+    {
+     "headings": [],
+     "overlap": 6,
+     "size": 25,
+     "spans": [
+      {
+       "end": 75,
+       "start": 50
+      }
+     ],
+     "text": "keeps where it came from."
+    },
+    {
+     "headings": [],
+     "overlap": 6,
+     "size": 25,
+     "spans": [
+      {
+       "end": 95,
+       "start": 70
+      }
+     ],
+     "text": "from. A sentence is never"
+    },
+    {
+     "headings": [],
+     "overlap": 9,
+     "size": 28,
+     "spans": [
+      {
+       "end": 115,
+       "start": 87
+      }
+     ],
+     "text": "is never split when it fits."
+    },
+    {
+     "headings": [],
+     "overlap": 9,
+     "size": 23,
+     "spans": [
+      {
+       "end": 130,
+       "start": 107
+      }
+     ],
+     "text": "it fits. Short ones are"
+    },
+    {
+     "headings": [],
+     "overlap": 9,
+     "size": 16,
+     "spans": [
+      {
+       "end": 138,
+       "start": 122
+      }
+     ],
+     "text": "ones are joined."
+    }
+   ],
+   "note": "overlap falls back to words when the last sentence is longer",
+   "params": {
+    "format": "text",
+    "max_size": 30,
+    "overlap": 10
+   },
+   "source": "reference",
+   "text": "Retrieval cuts long texts into chunks. Each chunk keeps where it came from. A sentence is never split when it fits. Short ones are joined."
+  },
+  {
+   "chunks": [
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 7,
+     "spans": [
+      {
+       "end": 7,
+       "start": 0
+      }
+     ],
+     "text": "今天天气很好。"
+    },
+    {
+     "headings": [],
+     "overlap": 6,
+     "size": 15,
+     "spans": [
+      {
+       "end": 16,
+       "start": 1
+      }
+     ],
+     "text": "天天气很好。我们去公园散步吧！"
+    },
+    {
+     "headings": [],
+     "overlap": 6,
+     "size": 16,
+     "spans": [
+      {
+       "end": 26,
+       "start": 10
+      }
+     ],
+     "text": "公园散步吧！你觉得怎么样？好的。"
+    }
+   ],
+   "note": "overlap in Chinese",
+   "params": {
+    "format": "text",
+    "max_size": 16,
+    "overlap": 6
+   },
+   "source": "reference",
+   "text": "今天天气很好。我们去公园散步吧！你觉得怎么样？好的。"
+  },
+  {
+   "chunks": [],
+   "note": "overlap not below max_size",
+   "params": {
+    "format": "text",
+    "max_size": 10,
+    "overlap": 10
+   },
+   "problem": "overlap_too_large",
+   "source": "reference",
+   "text": "Retrieval cuts long texts into chunks. Each chunk keeps where it came from. A sentence is never split when it fits. Short ones are joined."
+  },
+  {
+   "chunks": [],
+   "note": "empty text",
+   "params": {
+    "format": "text",
+    "max_size": 10,
+    "overlap": 0
+   },
+   "source": "reference",
+   "text": ""
+  },
+  {
+   "chunks": [],
+   "note": "white space only",
+   "params": {
+    "format": "text",
+    "max_size": 10,
+    "overlap": 0
+   },
+   "source": "reference",
+   "text": " \n\t \n "
+  },
+  {
+   "chunks": [
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 12,
+     "spans": [
+      {
+       "end": 16,
+       "start": 4
+      }
+     ],
+     "text": "Hello there."
+    }
+   ],
+   "note": "leading and trailing white space are not in chunks",
+   "params": {
+    "format": "text",
+    "max_size": 100,
+    "overlap": 0
+   },
+   "source": "reference",
+   "text": "\n\n  Hello there.  \n"
+  },
+  {
+   "chunks": [
+    {
+     "headings": [
+      "Guide"
+     ],
+     "overlap": 0,
+     "size": 288,
+     "spans": [
+      {
+       "end": 288,
+       "start": 0
+      }
+     ],
+     "text": "# Guide\n\nThis guide explains chunking.\n\n## Install\n\nRun the installer. It takes a minute.\n\n```sh\nmake install\nmake check\n```\n\n## Use\n\n- first item of the list\n- second item, a little longer\n  - nested item\n\n> A quote with two sentences. The second one is here.\n\n### Details\n\nDetails text."
+    }
+   ],
+   "note": "markdown fits whole",
+   "params": {
+    "format": "markdown",
+    "max_size": 1000,
+    "overlap": 0
+   },
+   "source": "reference",
+   "text": "# Guide\n\nThis guide explains chunking.\n\n## Install\n\nRun the installer. It takes a minute.\n\n```sh\nmake install\nmake check\n```\n\n## Use\n\n- first item of the list\n- second item, a little longer\n  - nested item\n\n> A quote with two sentences. The second one is here.\n\n### Details\n\nDetails text.\n"
+  },
+  {
+   "chunks": [
+    {
+     "headings": [
+      "Guide"
+     ],
+     "overlap": 0,
+     "size": 38,
+     "spans": [
+      {
+       "end": 38,
+       "start": 0
+      }
+     ],
+     "text": "# Guide\n\nThis guide explains chunking."
+    },
+    {
+     "headings": [
+      "Guide",
+      "Install"
+     ],
+     "overlap": 0,
+     "size": 49,
+     "spans": [
+      {
+       "end": 89,
+       "start": 40
+      }
+     ],
+     "text": "## Install\n\nRun the installer. It takes a minute."
+    },
+    {
+     "headings": [
+      "Guide",
+      "Install"
+     ],
+     "overlap": 0,
+     "size": 33,
+     "spans": [
+      {
+       "end": 124,
+       "start": 91
+      }
+     ],
+     "text": "```sh\nmake install\nmake check\n```"
+    },
+    {
+     "headings": [
+      "Guide",
+      "Use"
+     ],
+     "overlap": 0,
+     "size": 24,
+     "spans": [
+      {
+       "end": 158,
+       "start": 134
+      }
+     ],
+     "text": "- first item of the list"
+    },
+    {
+     "headings": [
+      "Guide",
+      "Use"
+     ],
+     "overlap": 0,
+     "size": 46,
+     "spans": [
+      {
+       "end": 205,
+       "start": 159
+      }
+     ],
+     "text": "- second item, a little longer\n  - nested item"
+    },
+    {
+     "headings": [
+      "Guide",
+      "Use"
+     ],
+     "overlap": 0,
+     "size": 53,
+     "spans": [
+      {
+       "end": 260,
+       "start": 207
+      }
+     ],
+     "text": "> A quote with two sentences. The second one is here."
+    },
+    {
+     "headings": [
+      "Guide",
+      "Use",
+      "Details"
+     ],
+     "overlap": 0,
+     "size": 26,
+     "spans": [
+      {
+       "end": 288,
+       "start": 262
+      }
+     ],
+     "text": "### Details\n\nDetails text."
+    }
+   ],
+   "note": "markdown sections and blocks",
+   "params": {
+    "format": "markdown",
+    "max_size": 60,
+    "overlap": 0
+   },
+   "source": "reference",
+   "text": "# Guide\n\nThis guide explains chunking.\n\n## Install\n\nRun the installer. It takes a minute.\n\n```sh\nmake install\nmake check\n```\n\n## Use\n\n- first item of the list\n- second item, a little longer\n  - nested item\n\n> A quote with two sentences. The second one is here.\n\n### Details\n\nDetails text.\n"
+  },
+  {
+   "chunks": [
+    {
+     "headings": [
+      "Guide"
+     ],
+     "overlap": 0,
+     "size": 19,
+     "spans": [
+      {
+       "end": 28,
+       "start": 9
+      }
+     ],
+     "text": "This guide explains"
+    },
+    {
+     "headings": [
+      "Guide"
+     ],
+     "overlap": 0,
+     "size": 9,
+     "spans": [
+      {
+       "end": 38,
+       "start": 29
+      }
+     ],
+     "text": "chunking."
+    },
+    {
+     "headings": [
+      "Guide",
+      "Install"
+     ],
+     "overlap": 0,
+     "size": 18,
+     "spans": [
+      {
+       "end": 70,
+       "start": 52
+      }
+     ],
+     "text": "Run the installer."
+    },
+    {
+     "headings": [
+      "Guide",
+      "Install"
+     ],
+     "overlap": 0,
+     "size": 18,
+     "spans": [
+      {
+       "end": 89,
+       "start": 71
+      }
+     ],
+     "text": "It takes a minute."
+    },
+    {
+     "headings": [
+      "Guide",
+      "Install"
+     ],
+     "overlap": 0,
+     "size": 18,
+     "spans": [
+      {
+       "end": 109,
+       "start": 91
+      }
+     ],
+     "text": "```sh\nmake install"
+    },
+    {
+     "headings": [
+      "Guide",
+      "Install"
+     ],
+     "overlap": 0,
+     "size": 14,
+     "spans": [
+      {
+       "end": 124,
+       "start": 110
+      }
+     ],
+     "text": "make check\n```"
+    },
+    {
+     "headings": [
+      "Guide",
+      "Use"
+     ],
+     "overlap": 0,
+     "size": 24,
+     "spans": [
+      {
+       "end": 158,
+       "start": 134
+      }
+     ],
+     "text": "- first item of the list"
+    },
+    {
+     "headings": [
+      "Guide",
+      "Use"
+     ],
+     "overlap": 0,
+     "size": 23,
+     "spans": [
+      {
+       "end": 182,
+       "start": 159
+      }
+     ],
+     "text": "- second item, a little"
+    },
+    {
+     "headings": [
+      "Guide",
+      "Use"
+     ],
+     "overlap": 0,
+     "size": 6,
+     "spans": [
+      {
+       "end": 189,
+       "start": 183
+      }
+     ],
+     "text": "longer"
+    },
+    {
+     "headings": [
+      "Guide",
+      "Use"
+     ],
+     "overlap": 0,
+     "size": 13,
+     "spans": [
+      {
+       "end": 205,
+       "start": 192
+      }
+     ],
+     "text": "- nested item"
+    },
+    {
+     "headings": [
+      "Guide",
+      "Use"
+     ],
+     "overlap": 0,
+     "size": 18,
+     "spans": [
+      {
+       "end": 225,
+       "start": 207
+      }
+     ],
+     "text": "> A quote with two"
+    },
+    {
+     "headings": [
+      "Guide",
+      "Use"
+     ],
+     "overlap": 0,
+     "size": 10,
+     "spans": [
+      {
+       "end": 236,
+       "start": 226
+      }
+     ],
+     "text": "sentences."
+    },
+    {
+     "headings": [
+      "Guide",
+      "Use"
+     ],
+     "overlap": 0,
+     "size": 23,
+     "spans": [
+      {
+       "end": 260,
+       "start": 237
+      }
+     ],
+     "text": "The second one is here."
+    },
+    {
+     "headings": [
+      "Guide",
+      "Use",
+      "Details"
+     ],
+     "overlap": 0,
+     "size": 13,
+     "spans": [
+      {
+       "end": 288,
+       "start": 275
+      }
+     ],
+     "text": "Details text."
+    }
+   ],
+   "note": "markdown small chunks",
+   "params": {
+    "format": "markdown",
+    "max_size": 25,
+    "overlap": 0
+   },
+   "source": "reference",
+   "text": "# Guide\n\nThis guide explains chunking.\n\n## Install\n\nRun the installer. It takes a minute.\n\n```sh\nmake install\nmake check\n```\n\n## Use\n\n- first item of the list\n- second item, a little longer\n  - nested item\n\n> A quote with two sentences. The second one is here.\n\n### Details\n\nDetails text.\n"
+  },
+  {
+   "chunks": [
+    {
+     "headings": [
+      "Guide"
+     ],
+     "overlap": 0,
+     "size": 38,
+     "spans": [
+      {
+       "end": 38,
+       "start": 0
+      }
+     ],
+     "text": "# Guide\n\nThis guide explains chunking."
+    },
+    {
+     "headings": [
+      "Guide",
+      "Install"
+     ],
+     "overlap": 0,
+     "size": 37,
+     "spans": [
+      {
+       "end": 89,
+       "start": 52
+      }
+     ],
+     "text": "Run the installer. It takes a minute."
+    },
+    {
+     "headings": [
+      "Guide",
+      "Install"
+     ],
+     "overlap": 20,
+     "size": 53,
+     "spans": [
+      {
+       "end": 124,
+       "start": 71
+      }
+     ],
+     "text": "It takes a minute.\n\n```sh\nmake install\nmake check\n```"
+    },
+    {
+     "headings": [
+      "Guide",
+      "Use"
+     ],
+     "overlap": 0,
+     "size": 24,
+     "spans": [
+      {
+       "end": 158,
+       "start": 134
+      }
+     ],
+     "text": "- first item of the list"
+    },
+    {
+     "headings": [
+      "Guide",
+      "Use"
+     ],
+     "overlap": 17,
+     "size": 47,
+     "spans": [
+      {
+       "end": 189,
+       "start": 142
+      }
+     ],
+     "text": "item of the list\n- second item, a little longer"
+    },
+    {
+     "headings": [
+      "Guide",
+      "Use"
+     ],
+     "overlap": 18,
+     "size": 31,
+     "spans": [
+      {
+       "end": 205,
+       "start": 174
+      }
+     ],
+     "text": "a little longer\n  - nested item"
+    },
+    {
+     "headings": [
+      "Guide",
+      "Use"
+     ],
+     "overlap": 15,
+     "size": 44,
+     "spans": [
+      {
+       "end": 236,
+       "start": 192
+      }
+     ],
+     "text": "- nested item\n\n> A quote with two sentences."
+    },
+    {
+     "headings": [
+      "Guide",
+      "Use"
+     ],
+     "overlap": 20,
+     "size": 43,
+     "spans": [
+      {
+       "end": 260,
+       "start": 217
+      }
+     ],
+     "text": "with two sentences. The second one is here."
+    },
+    {
+     "headings": [
+      "Guide",
+      "Use",
+      "Details"
+     ],
+     "overlap": 0,
+     "size": 26,
+     "spans": [
+      {
+       "end": 288,
+       "start": 262
+      }
+     ],
+     "text": "### Details\n\nDetails text."
+    }
+   ],
+   "note": "markdown with overlap stays within sections",
+   "params": {
+    "format": "markdown",
+    "max_size": 60,
+    "overlap": 20
+   },
+   "source": "reference",
+   "text": "# Guide\n\nThis guide explains chunking.\n\n## Install\n\nRun the installer. It takes a minute.\n\n```sh\nmake install\nmake check\n```\n\n## Use\n\n- first item of the list\n- second item, a little longer\n  - nested item\n\n> A quote with two sentences. The second one is here.\n\n### Details\n\nDetails text.\n"
+  },
+  {
+   "chunks": [
+    {
+     "headings": [
+      "Top"
+     ],
+     "overlap": 0,
+     "size": 30,
+     "spans": [
+      {
+       "end": 30,
+       "start": 0
+      }
+     ],
+     "text": "Top\n===\n\nIntro paragraph text."
+    },
+    {
+     "headings": [
+      "Top",
+      "Sub"
+     ],
+     "overlap": 0,
+     "size": 28,
+     "spans": [
+      {
+       "end": 69,
+       "start": 41
+      }
+     ],
+     "text": "Sub text that is longer than"
+    },
+    {
+     "headings": [
+      "Top",
+      "Sub"
+     ],
+     "overlap": 0,
+     "size": 5,
+     "spans": [
+      {
+       "end": 75,
+       "start": 70
+      }
+     ],
+     "text": "this."
+    }
+   ],
+   "note": "markdown setext headings",
+   "params": {
+    "format": "markdown",
+    "max_size": 30,
+    "overlap": 0
+   },
+   "source": "reference",
+   "text": "Top\n===\n\nIntro paragraph text.\n\nSub\n---\n\nSub text that is longer than this.\n"
+  },
+  {
+   "chunks": [
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 10,
+     "spans": [
+      {
+       "end": 10,
+       "start": 0
+      }
+     ],
+     "text": "- # inside"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 14,
+     "spans": [
+      {
+       "end": 27,
+       "start": 13
+      }
+     ],
+     "text": "more text here"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 12,
+     "spans": [
+      {
+       "end": 40,
+       "start": 28
+      }
+     ],
+     "text": "- other item"
+    }
+   ],
+   "note": "markdown heading inside a list item is not a section",
+   "params": {
+    "format": "markdown",
+    "max_size": 20,
+    "overlap": 0
+   },
+   "source": "reference",
+   "text": "- # inside\n  more text here\n- other item\n"
+  },
+  {
+   "chunks": [
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 29,
+     "spans": [
+      {
+       "end": 29,
+       "start": 0
+      }
+     ],
+     "text": "| a | b |\n|---|---|\n| 1 | 2 |"
+    },
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 19,
+     "spans": [
+      {
+       "end": 49,
+       "start": 30
+      }
+     ],
+     "text": "| 3 | 4 |\n| 5 | 6 |"
+    }
+   ],
+   "note": "markdown table is a paragraph cut at its rows",
+   "params": {
+    "format": "markdown",
+    "max_size": 30,
+    "overlap": 0
+   },
+   "source": "reference",
+   "text": "| a | b |\n|---|---|\n| 1 | 2 |\n| 3 | 4 |\n| 5 | 6 |\n"
+  },
+  {
+   "chunks": [
+    {
+     "headings": [],
+     "overlap": 0,
+     "size": 18,
+     "spans": [
+      {
+       "end": 18,
+       "start": 0
+      }
+     ],
+     "text": "Preface text here."
+    },
+    {
+     "headings": [
+      "One"
+     ],
+     "overlap": 0,
+     "size": 19,
+     "spans": [
+      {
+       "end": 39,
+       "start": 20
+      }
+     ],
+     "text": "# One\n\nBody of one."
+    },
+    {
+     "headings": [
+      "Two"
+     ],
+     "overlap": 0,
+     "size": 29,
+     "spans": [
+      {
+       "end": 70,
+       "start": 41
+      }
+     ],
+     "text": "# Two\n\nBody of two is longer."
+    }
+   ],
+   "note": "markdown text before the first heading",
+   "params": {
+    "format": "markdown",
+    "max_size": 30,
+    "overlap": 0
+   },
+   "source": "reference",
+   "text": "Preface text here.\n\n# One\n\nBody of one.\n\n# Two\n\nBody of two is longer.\n"
+  },
+  {
+   "chunks": [
+    {
+     "headings": [
+      "Heading"
+     ],
+     "overlap": 0,
+     "size": 18,
+     "spans": [
+      {
+       "end": 29,
+       "start": 11
+      }
+     ],
+     "text": "A paragraph longer"
+    },
+    {
+     "headings": [
+      "Heading"
+     ],
+     "overlap": 0,
+     "size": 11,
+     "spans": [
+      {
+       "end": 41,
+       "start": 30
+      }
+     ],
+     "text": "than twenty"
+    },
+    {
+     "headings": [
+      "Heading"
+     ],
+     "overlap": 0,
+     "size": 11,
+     "spans": [
+      {
+       "end": 53,
+       "start": 42
+      }
+     ],
+     "text": "characters."
+    }
+   ],
+   "note": "markdown a lone heading of a section that does not fit is left out",
+   "params": {
+    "format": "markdown",
+    "max_size": 20,
+    "overlap": 0
+   },
+   "source": "reference",
+   "text": "# Heading\n\nA paragraph longer than twenty characters.\n"
+  },
+  {
+   "chunks": [
+    {
+     "headings": [
+      "A"
+     ],
+     "overlap": 0,
+     "size": 19,
+     "spans": [
+      {
+       "end": 19,
+       "start": 0
+      }
+     ],
+     "text": "# A\n\n## A1\n\ntext a1"
+    },
+    {
+     "headings": [
+      "B"
+     ],
+     "overlap": 0,
+     "size": 11,
+     "spans": [
+      {
+       "end": 32,
+       "start": 21
+      }
+     ],
+     "text": "# B\n\ntext b"
+    }
+   ],
+   "note": "markdown deeper levels close at a higher heading",
+   "params": {
+    "format": "markdown",
+    "max_size": 20,
+    "overlap": 0
+   },
+   "source": "reference",
+   "text": "# A\n\n## A1\n\ntext a1\n\n# B\n\ntext b\n"
+  },
+  {
+   "chunks": [],
+   "note": "markdown empty",
+   "params": {
+    "format": "markdown",
+    "max_size": 20,
+    "overlap": 0
+   },
+   "source": "reference",
+   "text": ""
+  }
+ ],
+ "operation": "chunkText"
+}

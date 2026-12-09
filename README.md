@@ -15,6 +15,24 @@
 
 - 按结构分块，保留位置
 
+## 做什么
+
+把文本与结构化文档切成检索用的块，每块带着出处。分块是检索增强生成的一步；读源文件、向量化、建索引是别的 Gear 的事。
+
+| 操作 | 输入 | 每块给出 |
+| --- | --- | --- |
+| `chunkText` | 纯文本（`format: text`）或 CommonMark（`markdown`） | 文本、码位数、与前一块重叠的码位数、所在各节的标题、在原文里的码位偏移 |
+| `chunkDocument` | 按阅读顺序的元素（标题、段落、列表项、表格的行与单元格、图、组，带 `id`、页、框） | 同上；位置是每段文字所在的元素、在元素文字里的码位偏移、页与框 |
+
+- 怎样切写在契约开头：节 → 块 → 段落 → 行 → 句 → 词 → 字素簇，放得下的整段留着、按顺序贪心合并，放不下的往下一级切；切开的部分不与旁边的单位合并，所以一块不会半句连着别的句子，也不会半节连着节外的文字。句、词、字素簇按 UAX #29（clipperhouse/uax29 v2.7.0，Unicode 17.0.0），由 Unicode 的测试文件逐行守着（`ops/levels_test.go`）。
+- 大小按码位数，不按 token：理由见 `candidates.yaml` 纯文本分块的 `note`。块的上限要守的是嵌入模型的输入长度，等嵌入的 Gear 有了给 token 边界的操作，再加按 token 的大小（经 `needs` 调它一次，拿到整篇的 token 边界）。
+- 不用 lexical 的分词（不 `needs: lexical`）：词一级只在一句话就超过上限时才用到；中文、日文按 UAX #29 逐字切、泰文按字素簇切，块的大小照样守住，只是切点不在词边界上。为这种少见的情况带上 lexical 与它的词典数据不相称。
+- 偏移按码位（Unicode 标量值）：与语言、编码无关，就是 JSON 里那段文字的字符；Python 的下标就是码位，Go 与 Rust 从 UTF-8 换算一次，JavaScript 从 UTF-16 换算一次。块的大小也按码位，两者同一个单位。
+
+没做的（记在仓库的 issue 里）：表格按行切开时不重复表头；泰、老、高棉、缅文与中日文的词典分词（text-splitter 用 ICU4X 的词典做到了）；按 token 的大小。
+
+参照的输出存在 `tests/sources/`，`reference_test.go` 逐条比：text-splitter 0.33.6（纯文本与 Markdown）、unstructured 0.27.39（文档结构，只比文本）。与用例不同的每条写明差在哪。
+
 每个功能做到了哪一步、依据哪些标准与法规、五类候选找到了什么、比过哪些、选了哪个：[`candidates.yaml`](candidates.yaml)（写法见 devkit 的 README）。
 
 ## 候选与选择
@@ -25,8 +43,9 @@
 - `bench/adapt/<候选>`：每个候选怎样调，`Prepare(用例) 输入` 与 `Run(输入) 结果`。把用例变成候选要的输入（编码、组请求、建对象）都放在 `Prepare` 里：每个用例只做一次、在计时之外，计时的只有 `Run`；不要在 `Run` 里再按用例内容找缓存。
 - `bench/compare/parts.go`：每个部分的 `Part`，列出候选（`Name`、`Footprint`、它的 `Prepare` 与 `Run`；没通过适配、不计时的候选不写 `Footprint`，只跑正确性测试，`bench/list` 照样列出它、程序名留空）；结果不能按 JSON 原样比的（像素、有损编码）写 `Check`，代替原样比较。
 - `bench/footprint/<程序>/main.go`：只有一行 `measure.Run(<部分名>, <候选>.Prepare, <候选>.Run)`，`baseline` 是 `measure.Run("", nil, nil)`；经 cgo 在 C 的堆上分配的候选用 `cheap.RunC`（`bench/footprint/measure/cheap`，把 glibc `mallinfo2` 量到的 C 堆的增长加进读数，只有它要 C 编译器；没有这种候选的 Gear 删掉 `cheap/`，别的不用改）。`measure` 带着每个程序共有的部分（Gear 的 `gen`、读用例），所以 `baseline` 不会比候选重；测试守着每个程序都从 `measure` 起。
-- `bench/load`：量加载（`gearbench -load`）：装上已发布的数据包，项目提供的表（`gear.yaml` 的 `provided`）从 `tests/data/<表>.csv` 的样例行建出来。
 - 别的语言按原生方式量的候选列在 `bench/native.yaml`。
+
+结论（还在比）：三个部分都只有自己的实现通过适配——现成的分块器都没有契约要的切法与位置（不给偏移或靠查找得偏移、不给所在的标题、不收外来的文档结构），Go 以外的还要单独起服务——所以适配已定，不计时；每个候选的理由在 `candidates.yaml`。按 2.3 节第三步的 flawed 重写，蓝本是 text-splitter 的“按语义级别从大到小切”。
 
 ## 版本
 

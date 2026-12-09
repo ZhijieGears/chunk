@@ -2,9 +2,105 @@ openapi: 3.0.3
 info:
   title: chunk
   version: 0.1.0
+  description: |
+    Cuts texts and structured documents into chunks for retrieval, each chunk keeping where it came from. Chunking
+    is one step of retrieval-augmented generation: reading the source, embedding the chunks and indexing them are
+    other Gears' work.
+
+    Sizes are counted in Unicode code points of the chunk's text, and every position is a code point offset (the
+    first code point of a text is 0, an end is exclusive). A chunk is never larger than max_size, except a single
+    grapheme cluster (UAX #29) larger than max_size, which is never cut and becomes a chunk of its own.
+
+    How a piece that does not fit is cut, from the largest unit to the smallest: sections (a heading and everything
+    up to the next heading of the same or a higher level; documents and Markdown only), blocks (elements; Markdown
+    blocks), paragraphs (text between runs of two or more line breaks, or ending at U+2029), lines, sentences (UAX #29
+    sentence boundaries), words (UAX #29 word boundaries; the white space and punctuation after a word belong to it,
+    except opening punctuation, Unicode categories Ps and Pi, which belongs to the word after it) and grapheme
+    clusters (UAX #29 extended grapheme clusters). Line breaks are \n, \r\n, \r, \v, \f, U+0085, U+2028 and U+2029.
+    A piece that fits max_size (less overlap) stays whole. A piece that does not fit is cut into its units at the
+    largest level that gives more than one; consecutive units that fit are joined greedily, in order, while the
+    joined text still fits; a unit that does not fit is cut the same way at the levels below it, and its parts
+    are never joined with the units around it. So a chunk never holds part of a sentence together with another
+    sentence, nor part of a section together with text outside that section. A chunk's text has no white space at
+    its start or end (Unicode White_Space); a piece that is only white space gives no chunk. A chunk that would hold
+    only the heading of a section that did not fit is left out; the heading is in the headings of the chunks that
+    follow. The headings of a chunk are those of the sections that contain all of it.
+
+    Overlap: with overlap above 0, chunks are first cut to max_size - overlap; then every chunk after the first
+    whose headings equal those of the chunk before it starts earlier, repeating the end of the chunk before it:
+    the longest stretch, of at most overlap code points counting the white space up to where the chunk itself
+    starts, that begins at a sentence boundary inside the chunk before it, or, when the last sentence is longer than
+    that, at a word boundary. So no chunk with its overlap exceeds max_size.
+
+    Every batch item gives its own result, in order; errors are only for requests that cannot be processed at all.
   license:
     name: Apache-2.0
-paths: {}
+paths:
+  /text/chunk:
+    post:
+      operationId: chunkText
+      summary: Chunks of plain texts or Markdown documents, with their offsets and headings
+      description: |
+        text: plain text, cut at paragraphs, lines, sentences, words and grapheme clusters. markdown: a CommonMark
+        0.31.2 document (no extensions, so a GFM table is a paragraph whose lines are its rows), first cut at its
+        sections (ATX and setext headings of the document, not those inside block quotes or list items) and at its
+        top-level blocks, list items and the blocks inside block quotes and list items, then like text. A Markdown
+        chunk's text is the stretch of the source it covers, markup included, and its headings are the text of the
+        headings of the sections that contain it, as written in the source without the heading markers.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ChunkTextRequest'}
+      responses:
+        '200':
+          description: One result per text
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/ChunkResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /document/chunk:
+    post:
+      operationId: chunkDocument
+      summary: Chunks of structured documents (pages, paragraphs, tables, reading order, coordinates), each citing its elements
+      description: |
+        A document is its elements in reading order, as a reader of the source format gives them. Sections are made
+        of the title and heading elements of the same list of elements: a heading starts a section that runs to the
+        next heading of the same or a higher level (title is level 0, above every heading). An element with children
+        (table, row, cell, figure, group, or any element given children) is cut at its children when it does not
+        fit; an element without children is cut like a plain text.
+
+        A chunk's text joins its elements' text: blocks by a blank line ("\n\n"), a table's rows by "\n", a row's
+        cells by " | ", the blocks inside a cell by "\n". These separators are counted in the size but belong to
+        no element. Each part of the chunk's text that comes from an element is a span: the element (its id, or the
+        JSON Pointer of the element in the request when it has none), the code point offsets in the element's text,
+        and the page and box of the element or, when it has none, of the nearest element containing it.
+
+        Elements whose type is in skip (by default the page headers and footers) are left out with their children.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ChunkDocumentRequest'}
+      responses:
+        '200':
+          description: One result per document
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/ChunkResult'}
+        default: {$ref: '#/components/responses/Problem'}
 components:
   responses:
     Problem:
@@ -26,3 +122,138 @@ components:
           type: boolean
           description: True when the same request may succeed later (unavailable, timed out); false when it never will
         detail: {type: string}
+    MaxSize:
+      type: integer
+      minimum: 1
+      maximum: 1000000
+      description: The largest chunk, in code points of its text
+    Overlap:
+      type: integer
+      minimum: 0
+      maximum: 999999
+      default: 0
+      description: Code points of the chunk before that a chunk repeats at its start; less than max_size
+    ChunkTextRequest:
+      type: object
+      required: [texts, max_size]
+      properties:
+        texts:
+          type: array
+          minItems: 1
+          maxItems: 100
+          items: {type: string, maxLength: 4000000}
+        format:
+          type: string
+          enum: [text, markdown]
+          default: text
+        max_size: {$ref: '#/components/schemas/MaxSize'}
+        overlap: {$ref: '#/components/schemas/Overlap'}
+    ChunkDocumentRequest:
+      type: object
+      required: [documents, max_size]
+      properties:
+        documents:
+          type: array
+          minItems: 1
+          maxItems: 100
+          items: {$ref: '#/components/schemas/Document'}
+        max_size: {$ref: '#/components/schemas/MaxSize'}
+        overlap: {$ref: '#/components/schemas/Overlap'}
+        skip:
+          type: array
+          maxItems: 32
+          default: [page_header, page_footer]
+          description: Element types left out with their children
+          items: {type: string}
+    Document:
+      type: object
+      required: [elements]
+      properties:
+        elements:
+          type: array
+          maxItems: 1000000
+          description: The document's elements in reading order
+          items: {$ref: '#/components/schemas/Element'}
+    Element:
+      type: object
+      required: [type]
+      properties:
+        type:
+          type: string
+          description: |
+            title, heading: start a section (title above every heading level). paragraph, list_item, code, formula,
+            caption, footnote, page_header, page_footer: blocks of text. table, row, cell: a table's rows and their
+            cells, as children. figure, group: other elements as children (a slide, a sheet, a text frame). The set may
+            grow: a type this operation does not know is read as a block of text, or as a group when it has children.
+          x-extensible-enum: [title, heading, paragraph, list_item, code, formula, caption, footnote, page_header, page_footer, table, row, cell, figure, group]
+        id:
+          type: string
+          maxLength: 1000
+          description: Where the reader found the element in the source (for example body/12, slides/3/shapes/2), given back in spans
+        text:
+          type: string
+          maxLength: 4000000
+          description: The element's own text; an element with children has none (it is ignored)
+        level:
+          type: integer
+          minimum: 0
+          maximum: 9
+          description: The heading level, 1 the highest (heading only; a heading without one is level 1)
+        page:
+          type: integer
+          minimum: 1
+          description: The page, slide or sheet the element is on, from 1
+        box: {$ref: '#/components/schemas/Box'}
+        children:
+          type: array
+          maxItems: 1000000
+          items: {$ref: '#/components/schemas/Element'}
+    Box:
+      type: object
+      required: [x0, y0, x1, y1]
+      description: The element's bounding box on its page, in the reader's units (PDF points, from the top left corner)
+      properties:
+        x0: {type: number}
+        y0: {type: number}
+        x1: {type: number}
+        y1: {type: number}
+    ChunkResult:
+      type: object
+      required: [chunks]
+      properties:
+        chunks:
+          type: array
+          items: {$ref: '#/components/schemas/Chunk'}
+        problem:
+          type: string
+          description: |
+            Why the item was not chunked (no chunks then). The set may grow: clients treat a value they do not know as
+            "not chunked". too_deep: elements nest more than 64 levels deep. overlap_too_large: overlap is not less
+            than max_size.
+          x-extensible-enum: [too_deep, overlap_too_large]
+    Chunk:
+      type: object
+      required: [text, size, overlap, headings, spans]
+      properties:
+        text: {type: string}
+        size: {type: integer, description: Code points in text}
+        overlap: {type: integer, description: Code points at the start of text that repeat the chunk before it}
+        headings:
+          type: array
+          description: The headings of the sections that contain the whole chunk, outermost first
+          items: {type: string}
+        spans:
+          type: array
+          description: |
+            Where text comes from, in order. Texts: one span, the offsets of text in the source text. Documents: one
+            span per stretch of one element's text.
+          items: {$ref: '#/components/schemas/Span'}
+    Span:
+      type: object
+      required: [start, end]
+      properties:
+        element: {type: string, description: (documents) The element's id, or its JSON Pointer in the request}
+        start: {type: integer, description: Code point offset of the first code point}
+        end: {type: integer, description: Code point offset after the last code point}
+        page: {type: integer}
+        box: {$ref: '#/components/schemas/Box'}
