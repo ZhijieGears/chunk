@@ -344,7 +344,8 @@ func mdBlocks(parent ast.Node, src []byte, a, b int, top bool) []*rnode {
 				seg := h.Lines().At(i)
 				parts = append(parts, strings.TrimSpace(string(seg.Value(src))))
 			}
-			// The lines of a setext heading without the white space at their ends, joined by a space.
+			// The lines of a setext heading without the white space at their ends, joined by a space
+			// (contract/openapi.yaml chunkText).
 			n.head = strings.TrimSpace(strings.Join(parts, " "))
 		}
 		if len(out) > 0 {

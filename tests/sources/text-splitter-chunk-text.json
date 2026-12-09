@@ -966,6 +966,118 @@
    ]
   },
   {
+   "note": "markdown spec examples: headings and link reference definitions",
+   "chunks": [
+    {
+     "end": 9,
+     "start": 0,
+     "text": "## foo ##"
+    },
+    {
+     "end": 28,
+     "start": 12,
+     "text": "###   bar    ###"
+    },
+    {
+     "end": 43,
+     "start": 30,
+     "text": "Foo *bar\nbaz*"
+    },
+    {
+     "end": 48,
+     "start": 44,
+     "text": "===="
+    },
+    {
+     "end": 61,
+     "start": 50,
+     "text": "[foo]: /url"
+    },
+    {
+     "end": 71,
+     "start": 62,
+     "text": "===\n[foo]"
+    },
+    {
+     "end": 83,
+     "start": 73,
+     "text": "[foo][bar]"
+    },
+    {
+     "end": 97,
+     "start": 85,
+     "text": "[foo]: /url1"
+    },
+    {
+     "end": 110,
+     "start": 98,
+     "text": "[bar]: /url2"
+    }
+   ],
+   "differs": "the heading of a section with no other text (## foo ##) is a chunk of its own; this Gear leaves it out"
+  },
+  {
+   "note": "markdown spec examples: HTML blocks, lazy lines, list items",
+   "chunks": [
+    {
+     "end": 16,
+     "start": 0,
+     "text": " <div>\n  *hello*"
+    },
+    {
+     "end": 37,
+     "start": 17,
+     "text": "         <foo><a>\n\n>"
+    },
+    {
+     "end": 53,
+     "start": 38,
+     "text": "# Foo\n> bar\nbaz"
+    },
+    {
+     "end": 62,
+     "start": 55,
+     "text": "-\n  foo"
+    },
+    {
+     "end": 82,
+     "start": 63,
+     "text": "-\n  ```\n  bar\n  ```"
+    },
+    {
+     "end": 94,
+     "start": 83,
+     "text": "-\n      baz"
+    },
+    {
+     "end": 120,
+     "start": 96,
+     "text": "The number of windows in"
+    },
+    {
+     "end": 132,
+     "start": 121,
+     "text": "my house is"
+    },
+    {
+     "end": 136,
+     "start": 133,
+     "text": "14."
+    },
+    {
+     "end": 162,
+     "start": 138,
+     "text": "The number of doors is 6"
+    },
+    {
+     "end": 163,
+     "start": 162,
+     "text": "."
+    }
+   ],
+   "differs": "trim does not trim the spaces of indentation inside a CommonMark block (' <div>'), a cut at the blank line after an HTML block keeps the '>' of the next block quote, and a sentence cut leaves the final '.' alone"
+  },
+  {
    "note": "markdown empty",
    "chunks": []
   }

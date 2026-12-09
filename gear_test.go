@@ -433,7 +433,6 @@ func maxItems(t *testing.T, path, field string) int {
 	return n
 }
 
-// nested is an element n levels deep: groups around a paragraph.
 func nested(n int) map[string]any {
 	e := map[string]any{"type": "paragraph", "text": "bottom"}
 	for range n - 1 {
@@ -446,7 +445,7 @@ var rejected = []struct {
 	name, path string
 	body       any
 }{
-	// docstruct.yaml's rules, checked where the request is decoded, not by the chunker.
+	// contract/docstruct.yaml's rules, checked where the request is decoded, not by the chunker.
 	{"elements 65 levels deep", "/document/chunk", map[string]any{"max_size": 20, "documents": []any{map[string]any{"elements": []any{nested(65)}}}}},
 	{"level on a paragraph", "/document/chunk", map[string]any{"max_size": 20, "documents": []any{map[string]any{"elements": []any{map[string]any{"type": "paragraph", "text": "a", "level": 1}}}}}},
 }

@@ -1,4 +1,4 @@
-# Random CommonMark documents for the commonmark.js differential (commonmark-js-blocks.json): 1 to 8 lines of the
+# Random CommonMark 0.31.2 documents for the commonmark.js 0.31.2 differential (commonmark-js-blocks.json): 1 to 8 lines of the
 # spec's examples, some behind container prefixes.
 # python3 -I gen.py spec.json <seed> <count> <out.json>
 import json, random, sys

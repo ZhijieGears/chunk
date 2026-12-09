@@ -43,8 +43,6 @@ func specExamples(t *testing.T) []specExample {
 // expansion, inside the code's text: there the start of each block is compared by its line only.
 var byLine = map[int]bool{5: true, 6: true, 7: true}
 
-// tree writes a block tree as text: one line per block, its kind, where it starts (after any white space; with
-// lines, its line from 0) and, for headings, the level and text.
 func tree(b *strings.Builder, depth int, kind string, start int, src string, level int, heading string, lines bool) {
 	for start < len(src) && strings.IndexByte(" \t\r\n", src[start]) >= 0 {
 		start++
@@ -133,7 +131,7 @@ func TestBlocksOfSpecExamples(t *testing.T) {
 	}
 }
 
-// positionTree is the block structure as commonmark-js-blocks.json writes it: paragraphs and headings without where
+// positionTree is the block structure as tests/sources/commonmark/commonmark-js-blocks.json writes it: paragraphs and headings without where
 // they start (commonmark.js counts link reference definitions into the paragraph after them), headings without
 // their text (commonmark.js gives it only as inline content).
 func positionTree(b *strings.Builder, blk *mdBlock, depth int, src string) {
@@ -143,11 +141,9 @@ func positionTree(b *strings.Builder, blk *mdBlock, depth int, src string) {
 			start++
 		}
 		b.WriteString(strings.Repeat("  ", depth) + ownKinds[c.kind])
-		switch c.kind {
-		case mdParagraph:
-		case mdHeading:
+		if c.kind == mdHeading {
 			fmt.Fprintf(b, " h%d", c.level)
-		default:
+		} else if c.kind != mdParagraph {
 			fmt.Fprintf(b, " %d", start)
 		}
 		b.WriteByte('\n')

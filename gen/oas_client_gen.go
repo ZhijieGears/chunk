@@ -57,7 +57,8 @@ type Invoker interface {
 	// list items) and at its top-level blocks, list items and the blocks inside block quotes and list
 	// items, then like text. A Markdown chunk's text is the stretch of the source it covers, markup
 	// included, and its headings are the text of the headings of the sections that contain it, as written
-	// in the source without the heading markers.
+	// in the source without the heading markers (the lines of a setext heading without the white space at
+	// their ends, joined by a space).
 	//
 	// POST /text/chunk
 	ChunkText(ctx context.Context, request *ChunkTextRequest) (*ChunkTextOK, error)
@@ -209,7 +210,8 @@ func (c *Client) sendChunkDocument(ctx context.Context, request *ChunkDocumentRe
 // list items) and at its top-level blocks, list items and the blocks inside block quotes and list
 // items, then like text. A Markdown chunk's text is the stretch of the source it covers, markup
 // included, and its headings are the text of the headings of the sections that contain it, as written
-// in the source without the heading markers.
+// in the source without the heading markers (the lines of a setext heading without the white space at
+// their ends, joined by a space).
 //
 // POST /text/chunk
 func (c *Client) ChunkText(ctx context.Context, request *ChunkTextRequest) (*ChunkTextOK, error) {

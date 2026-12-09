@@ -46,7 +46,8 @@ func (UnimplementedHandler) ChunkDocument(ctx context.Context, req *ChunkDocumen
 // list items) and at its top-level blocks, list items and the blocks inside block quotes and list
 // items, then like text. A Markdown chunk's text is the stretch of the source it covers, markup
 // included, and its headings are the text of the headings of the sections that contain it, as written
-// in the source without the heading markers.
+// in the source without the heading markers (the lines of a setext heading without the white space at
+// their ends, joined by a space).
 //
 // POST /text/chunk
 func (UnimplementedHandler) ChunkText(ctx context.Context, req *ChunkTextRequest) (r *ChunkTextOK, _ error) {

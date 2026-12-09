@@ -7,7 +7,6 @@ const out = [];
 for (const s of inputs) {
   const lines = s.split(/\r\n|\n|\r/);
   const starts = []; let pos = 0;
-  // byte offset of each line start
   const re = /\r\n|\n|\r/g; let m; starts.push(0);
   while ((m = re.exec(s)) !== null) starts.push(Buffer.byteLength(s.slice(0, m.index + m[0].length)));
   const doc = new c.Parser().parse(s);
@@ -15,7 +14,7 @@ for (const s of inputs) {
   const walk = (n, depth) => {
     for (let k = n.firstChild; k; k = k.next) {
       if (!kinds[k.type]) continue;
-      if (k.type === 'paragraph' && !k.firstChild) continue; // commonmark.js leaves an empty paragraph where a setext underline follows definitions only
+      if (k.type === 'paragraph' && !k.firstChild) continue; // commonmark.js 0.31.2 leaves an empty paragraph where a setext underline follows definitions only
       const [l, col] = k.sourcepos[0];
       const line = lines[l-1] || '';
       let b = starts[l-1] + Buffer.byteLength(line.slice(0, col-1));

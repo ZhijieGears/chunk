@@ -52,8 +52,8 @@ type mdBlock struct {
 	level   int
 	heading string
 
-	// Paragraph lines, without their leading white space; link reference definitions are removed when the
-	// paragraph closes or becomes a setext heading.
+	// Paragraph lines, without their leading white space (CommonMark 0.31.2 section 4.8); link reference
+	// definitions are removed when the paragraph closes or becomes a setext heading (section 4.7).
 	lines []mdLine
 }
 
@@ -130,7 +130,8 @@ func (p *mdParser) advanceNextNonspace() {
 	p.partialTab = false
 }
 
-// advanceOffset moves count characters, or count columns when columns is set (a tab may then be consumed in part).
+// advanceOffset moves count characters, or count columns when columns is set (a tab may then be consumed in part;
+// CommonMark 0.31.2 section 2.2).
 func (p *mdParser) advanceOffset(count int, columns bool) {
 	for count > 0 && p.offset < len(p.line) {
 		if p.line[p.offset] != '\t' {
@@ -202,18 +203,15 @@ func (p *mdParser) incorporate(lineStart int, line string) {
 		return
 	}
 	p.closeUnmatched()
-	switch container.kind {
-	case mdParagraph, mdCode, mdHTML:
+	if k := container.kind; k == mdParagraph || k == mdCode || k == mdHTML {
 		p.addLine()
-		if container.kind == mdHTML && container.htmlType <= 5 && htmlCloses(container.htmlType, p.line[p.offset:]) {
+		if k == mdHTML && container.htmlType <= 5 && htmlCloses(container.htmlType, p.line[p.offset:]) {
 			p.finalize(container)
 		}
-	default:
-		if p.offset < len(p.line) && !p.blank {
-			p.addChild(mdParagraph, p.offset)
-			p.advanceNextNonspace()
-			p.addLine()
-		}
+	} else if p.offset < len(p.line) && !p.blank {
+		p.addChild(mdParagraph, p.offset)
+		p.advanceNextNonspace()
+		p.addLine()
 	}
 }
 
@@ -228,7 +226,8 @@ func maybeSpecial(c int) bool {
 func (p *mdParser) addLine() {
 	if p.tip.kind == mdParagraph {
 		if len(p.tip.lines) == 0 {
-			// The first line, or the first after link reference definitions taken off at a setext underline.
+			// The first line, or the first after link reference definitions taken off at a setext underline
+			// (CommonMark 0.31.2 section 4.3).
 			p.tip.start = p.lineStart + p.offset
 		}
 		p.tip.lines = append(p.tip.lines, mdLine{start: p.lineStart + p.offset, text: p.line[p.offset:]})
@@ -236,13 +235,10 @@ func (p *mdParser) addLine() {
 }
 
 func canContain(parent, child mdKind) bool {
-	switch parent {
-	case mdDocument, mdQuote, mdItem:
-		return child != mdItem
-	case mdList:
+	if parent == mdList {
 		return child == mdItem
 	}
-	return false
+	return (parent == mdDocument || parent == mdQuote || parent == mdItem) && child != mdItem
 }
 
 func (p *mdParser) addChild(kind mdKind, offset int) *mdBlock {
@@ -291,9 +287,10 @@ func prune(b *mdBlock) {
 }
 
 // continues says whether an open block continues on the current line: 0 it does (its markers consumed), 1 it does
-// not, 2 the line closed it and is consumed.
+// not, 2 the line closed it and is consumed (commonmark.js 0.31.2, lib/blocks.js, continue).
 func (p *mdParser) continues(b *mdBlock) int {
 	switch b.kind {
+	case mdDocument, mdList:
 	case mdQuote:
 		if p.indented || p.at(p.nextNonspace) != '>' {
 			return 1
@@ -373,15 +370,15 @@ func onlySpaceOrTab(s string) bool {
 	return true
 }
 
-// blockStart opens the blocks that start at the current position (the spec's appendix, step 2): 0 none, 1 a
-// container (look for more), 2 a leaf.
+// blockStart opens the blocks that start at the current position (commonmark.js 0.31.2, lib/blocks.js,
+// blockStarts, in its order): 0 none, 1 a container (look for more), 2 a leaf.
 func (p *mdParser) blockStart(container *mdBlock) int {
 	nn := p.nextNonspace
 	rest := p.line[nn:]
 	c := p.at(nn)
 	if !p.indented {
-		switch {
-		case c == '>':
+		switch c {
+		case '>':
 			p.advanceNextNonspace()
 			p.advanceOffset(1, false)
 			if isSpaceOrTab(p.at(p.offset)) {
@@ -390,7 +387,7 @@ func (p *mdParser) blockStart(container *mdBlock) int {
 			p.closeUnmatched()
 			p.addChild(mdQuote, nn)
 			return 1
-		case c == '#':
+		case '#':
 			if n := run(rest, 0, '#'); n <= 6 && (n == len(rest) || isSpaceOrTab(int(rest[n]))) {
 				p.advanceNextNonspace()
 				p.advanceOffset(n, false)
@@ -404,17 +401,17 @@ func (p *mdParser) blockStart(container *mdBlock) int {
 				p.advanceOffset(len(p.line)-p.offset, false)
 				return 2
 			}
-		case c == '`' || c == '~':
-			n := run(rest, 0, byte(c))
+		case '`', '~':
+			n := run(rest, 0, rest[0])
 			if n >= 3 && (c == '~' || !strings.Contains(rest[n:], "`")) {
 				p.closeUnmatched()
 				b := p.addChild(mdCode, nn)
-				b.fenced, b.fenceChar, b.fenceLength, b.fenceOffset = true, byte(c), n, p.indent
+				b.fenced, b.fenceChar, b.fenceLength, b.fenceOffset = true, rest[0], n, p.indent
 				p.advanceNextNonspace()
 				p.advanceOffset(n, false)
 				return 2
 			}
-		case c == '<':
+		case '<':
 			for t := 1; t <= 7; t++ {
 				if !htmlOpens(t, rest) {
 					continue
@@ -533,7 +530,7 @@ func (p *mdParser) listMarker(container *mdBlock) (listItem, bool) {
 	n := 0
 	switch c := p.at(nn); {
 	case c == '*' || c == '+' || c == '-':
-		item.marker, n = byte(c), 1
+		item.marker, n = rest[0], 1
 	case c >= '0' && c <= '9':
 		value := 0
 		for n < len(rest) && n < 10 && rest[n] >= '0' && rest[n] <= '9' {
@@ -543,7 +540,7 @@ func (p *mdParser) listMarker(container *mdBlock) (listItem, bool) {
 		if n > 9 || n == len(rest) || (rest[n] != '.' && rest[n] != ')') {
 			return listItem{}, false
 		}
-		// An ordered list interrupts a paragraph only when it starts at 1.
+		// An ordered list interrupts a paragraph only when it starts at 1 (CommonMark 0.31.2 section 5.2).
 		if container.kind == mdParagraph && value != 1 {
 			return listItem{}, false
 		}
@@ -555,7 +552,7 @@ func (p *mdParser) listMarker(container *mdBlock) (listItem, bool) {
 	if n < len(rest) && !isSpaceOrTab(int(rest[n])) {
 		return listItem{}, false
 	}
-	// An empty list item cannot interrupt a paragraph.
+	// An empty list item cannot interrupt a paragraph (CommonMark 0.31.2 section 5.2).
 	if container.kind == mdParagraph && strings.TrimLeft(rest[n:], " \t\f\v") == "" {
 		return listItem{}, false
 	}
@@ -582,7 +579,8 @@ func (p *mdParser) listMarker(container *mdBlock) (listItem, bool) {
 	return item, true
 }
 
-// joinLines is a setext heading's text: its lines without the white space at their ends, joined by a space.
+// joinLines is a setext heading's text: its lines without the white space at their ends, joined by a space
+// (contract/openapi.yaml chunkText).
 func joinLines(lines []mdLine) string {
 	var b strings.Builder
 	for i, l := range lines {
@@ -619,13 +617,14 @@ func removeDefinitions(b *mdBlock) bool {
 	}
 	b.lines = b.lines[strings.Count(content[:consumed], "\n"):]
 	if len(b.lines) > 0 {
-		// The definitions belong to no block: the paragraph starts after them.
+		// The definitions belong to no block (CommonMark 0.31.2 section 4.7): the paragraph starts after them.
 		b.start = b.lines[0].start
 	}
 	return true
 }
 
-// definition gives the length of the link reference definition at the start of s, through its line ending, or 0.
+// definition gives the length of the link reference definition at the start of s, through its line ending, or 0
+// (CommonMark 0.31.2 section 4.7).
 func definition(s string) int {
 	label := linkLabel(s)
 	if label == 0 || label >= len(s) || s[label] != ':' {
@@ -677,7 +676,7 @@ func linkLabel(s string) int {
 	return 0
 }
 
-// spaceAndNewline skips spaces and tabs with at most one line ending among them.
+// spaceAndNewline skips spaces and tabs with at most one line ending among them (CommonMark 0.31.2 section 4.7).
 func spaceAndNewline(s string, i int) int {
 	for i < len(s) && (s[i] == ' ' || s[i] == '\t') {
 		i++
@@ -903,7 +902,7 @@ func htmlTag(s string) int {
 		if j == i || j >= len(s) {
 			return 0
 		}
-		// An attribute: a name, then optionally = and a value.
+		// An attribute: a name, then optionally = and a value (CommonMark 0.31.2 section 6.6).
 		c := s[j]
 		if !isLetter(c) && c != '_' && c != ':' {
 			return 0
